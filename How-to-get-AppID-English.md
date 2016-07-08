@@ -25,14 +25,14 @@ If it is not registered, please register AdsZone according to the SSP manual.
 
 Click URL link of "WebSiteNames or AppNames" in MediaList from Inventory.
 
-![image](images/admin-medialist.png)
+![image](images/sdk-man_english/sdk_man02.png)
 
 ## Set up Ads-Tag Windows
 
 Click "About AdsTag" button in ZoneList.
 
-![image](images/admin-zonelist.png)
+![image](images/sdk-man_english/sdk_man01.png)
 
 "Your App ID" is the AppID for SDK.
 
-![image](images/admin-appid.png)
+![image](images/sdk-man_english/sdk_man03.png)
