@@ -27,6 +27,7 @@ Click URL link of "WebSiteNames or AppNames" in Media List from Inventory.
 
 ![image](images/sdk-man_english/sdk_man02.png)
 
+
 ## Set up Ads-Tag Windows
 
 Click "Get App ID" button in ZoneList.
