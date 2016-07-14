@@ -92,8 +92,7 @@ Implement CallBack function of `GNNativeAdRequestListener` to receive the result
 Received native ads `GNNativeAd` is return by an array of `nativeAds` arguments.  
 Distribution processing of multiple native advertising, done in `GNNativeAd` of` zoneID` information.  
 The number of elements in the array `nativeAds` :  
-    - one : Select one APP_ID when Initialize `GNNativeAdRequest`  
-    - Multiple : Select Multiple APP_ID when Initialize `GNNativeAdRequest`  
+    - one : Select one APP_ID when Initialize `GNNativeAdRequest`   
 
 - Example for implement ListActivity：
     ```java
@@ -132,16 +131,6 @@ The number of elements in the array `nativeAds` :
     }
     ```
 
-## Get Ads in multiple AdZones at the same time  
-
-- In order to get the multiple AdZones of advertising at the same time,  
-  you need to initialize the instance by specifying APPID of multiple AdZones.
-- It is possible to get maximum 10 Ads at the same time.  
-- Separate multiple APP_ID by comma, Do not put SPACE between APP_ID.  
-
-    ```java
-    nativeAdRequest = new GNNativeAdRequest(this, "APPID1,APPID2,APPID3,...,APPID10");
-    ```
 
 ## Rendering Native Ad
 
