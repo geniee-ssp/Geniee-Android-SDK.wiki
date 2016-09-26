@@ -22,28 +22,24 @@
   - libs フォルダーが存在しない場合、必要に応じて作成します。
   - libs フォルダに GenieeAdsSDK / jar ファイルをコピーします。
     - `GNAdSDK-<version_number>.jar`
-  - 追加したjarファイルを右クリックして'Add as Library'選択します。
-  - `app/build.gradle`の'dependencies'に追加されていることを確認します。
+  - `app/build.gradle`の'dependencies'に追加します。
+    - `compile files('libs/GNAdSDK-2.1.4.jar')`
   - 'Project Structure'の'Dependencies'に追加されていることを確認します。
 3. プロジェクトにGoogle Play Services SDKを追加します。
   - Google Play Services SDK既に導入済み場合、追加必要ない。
   - 追加方法１（推奨）
     - Google Developers公式サイト[Setting Up Google Play Services](https://developers.google.com/android/guides/setup)
-  - 追加方法２
-    - libs フォルダに jar ファイルをコピーします。
-      - `google-play-services.jar`
-    - values フォルダに google-play-services の `version.xml` をコピーします。
-    - 追加したjarファイルを右クリックして'Add as Library'選択します。
-    - `app/build.gradle`の'dependencies'に追加されていることを確認します。
+    - `app/build.gradle`の'dependencies'に追加します。
+    - `compile 'com.google.android.gms:play-services-ads:8.1.0'`
     - 'Project Structure'の'Dependencies'に追加されていることを確認します。
 ![image](images/add-sdk.png)
-![image](images/add-as-lib.png)
     ```java
     dependencies {
-        compile fileTree(dir: 'libs', include: ['*.jar'])
-        compile 'com.android.support:appcompat-v7:21.0.3'
-        compile files('libs/google-play-services.jar')
-        compile files('libs/GNAdSDK-2.0.9.jar')
+        compile fileTree(include: ['*.jar'], dir: 'libs')
+        compile 'com.android.support:appcompat-v7:24.2.0'
+        compile 'com.android.support.constraint:constraint-layout:1.0.0-alpha7'
+        compile 'com.google.android.gms:play-services-ads:8.1.0'
+        compile files('libs/GNAdSDK-2.1.4.jar')
     }
     ```
 ![image](images/build-path.png)

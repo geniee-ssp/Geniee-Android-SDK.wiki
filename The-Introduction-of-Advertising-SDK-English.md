@@ -22,8 +22,8 @@ Download Geniee Android SDK from following URL
   - If it does not exit in libs folder, you have to create it 
   - Copy GenieeAdsSDK / jar flies to libs folder.  
     - `GNAdSDK-<version_number>.jar`  
-  - Right-Click on jar file moved to libs folder, and select 'Add as Library'.  
-  - Check to add `app/build.gradle` in 'dependencies'.  
+  - Add to `app/build.gradle` in 'dependencies'.  
+    - `compile files('libs/GNAdSDK-2.1.4.jar')`
   - Check to add 'Project Structure' in 'Dependencies'.  
 
 3. Add Google Play Services SDK to project  
@@ -31,22 +31,17 @@ Download Geniee Android SDK from following URL
 
   - How to add1 (Recommended)  
     - Google Developers Official WebSite [Setting Up Google Play Services](https://developers.google.com/android/guides/setup)  
-
-  - How to add2  
-    - Copy jar file to libs folder.  
-      - `google-play-services.jar`  
-    - Copy `google-play-services's version.xml` to values folder.  
-    - Right-Click on jar file added, and select 'Add as Library'.  
-    - Check you have been added in 'dependencies' of `app/build.gradle`.  
+    - Add to `app/build.gradle` in 'dependencies'.  
+      - `compile 'com.google.android.gms:play-services-ads:8.1.0'`
     - Check you have been added in 'Dependencies' of 'Project Structure'.  
 ![image](images/add-sdk.png)
-![image](images/add-as-lib.png)
     ```java
     dependencies {
-        compile fileTree(dir: 'libs', include: ['*.jar'])
-        compile 'com.android.support:appcompat-v7:21.0.3'
-        compile files('libs/google-play-services.jar')
-        compile files('libs/GNAdSDK-2.0.9.jar')
+        compile fileTree(include: ['*.jar'], dir: 'libs')
+        compile 'com.android.support:appcompat-v7:24.2.0'
+        compile 'com.android.support.constraint:constraint-layout:1.0.0-alpha7'
+        compile 'com.google.android.gms:play-services-ads:8.1.0'
+        compile files('libs/GNAdSDK-2.1.4.jar')
     }
     ```
 ![image](images/build-path.png)
