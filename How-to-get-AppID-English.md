@@ -32,8 +32,8 @@ Click URL link of "WebSiteNames or AppNames" in Media List from Inventory.
 
 Click "Get App ID" button in ZoneList.
 
-![image](images/admin-appid.png)
+![image](images/admin-zonelist.png)
 
 "Your App ID" is AppID for SDK.
 
-![image](images/sdk-man_english/sdk_man03.png)
+![image](images/admin-appid.png)
