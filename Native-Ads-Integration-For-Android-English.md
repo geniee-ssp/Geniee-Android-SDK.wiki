@@ -190,6 +190,28 @@ When Setting is information of native ad in dashboard below :
         return convertView;
     }
     ```
+- You can refer to GNNativeAd class to know opt-out information.
+
+|  Name       |   Type   |   Data   |
+|-----------------|-------|--------------------------|
+  optout_text | String | Text for displaying opt-out information 
+  optout_image_url | String | URL of Opt-out image 
+  optout_url | String |  URL of Opt-out page 
+
+- Get opt-out information from SDK
+You can use instance of GNNativeAd nativeAd to access opt-out information
+
+``` java
+String optout_text = nativeAd.optout_text;
+String optout_image_url = nativeAd.optout_image_url;
+String optout_url = nativeAd.optout_url;
+```
+
+- Fire click for Opt-out
+When User clicks to open Opt-out page for setting information, you will open optout_url from your Application
+
+Note: Sometime optout_url can be empty (It means this Ad not support to setup optout information)
+
 
 - Example for Implementation of ListActivity Image
 
