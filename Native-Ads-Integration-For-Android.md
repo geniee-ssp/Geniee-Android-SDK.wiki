@@ -75,9 +75,14 @@ thisパラメータは、アプリのContextを設定します。
     ```
 
 6. ネイティブ広告をロードします。
+ - 単一広告取得する場合は下記メソッドで広告をロードして下さい
     ```java
     nativeAdRequest.loadAds(this);
     ```
+ - 複数広告を取得する場合は下記メソッドで広告をロードして下さい
+   ```java
+   nativeAdRequest.multiLoadAds(this);
+   ```
 thisパラメータは、アプリのContextを設定します。
 
 7. `GNNativeAdRequestListener`インタフェースの実装  
@@ -237,6 +242,12 @@ thisパラメータは、アプリのContextを設定します。
 
 - 新しい広告表示には、ネイティブ広告を再取得する必要があります。
 
+    - 単一広告取得する場合は下記メソッドで広告をロードして下さい
     ```java
     nativeAdRequest.loadAds(this);
     ```
+ - 複数広告を取得する場合は下記メソッドで広告をロードして下さい
+   ```java
+   nativeAdRequest.multiLoadAds(this);
+   ```
+thisパラメータは、アプリのContextを設定します。
