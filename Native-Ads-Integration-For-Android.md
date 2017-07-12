@@ -189,6 +189,27 @@ thisパラメータは、アプリのContextを設定します。
     }
     ```
 
+- 広告オプトアウトの表示
+広告を表示する際に、GNNativeAdクラスのoptoutを表示して下さい。
+オプトアウト変数はGNNativeAdインスタンスからアクセス可能です。
+
+|  名前       |   型   |  内容               |
+|-----------------|-------|--------------------------|
+ optout_text | String | オプトアウト情報
+ optout_image_url | String | オプトアウト画像URL
+ optout_url | String | オプトアウトページURL
+
+サンプルコード
+```java
+String optout_text = nativeAd.optout_text;
+String optout_image_url = nativeAd.optout_image_url;
+String optout_url = nativeAd.optout_url;
+```
+- 広告のオプトアウトのクリック
+ 
+「optout_url」内容が設定した場合、オプトアウトの文字、画像がクリックされた際に、「optout_url」を外部ブラウザで実行して下さい。
+広告にオプトアウト情報が設定されていない場合はoptout_url が空で返却される場合があります。 
+
 - ListActivity 実装例のイメージ
 
     ![image](images/native-ads-sample.png)
