@@ -64,6 +64,11 @@ Android ネイティブ広告配信には、下記クラスを使用します。
     ```
     nativeAdRequest = new GNNativeAdRequest(this, "YOUR_SSP_APP_ID");
     ```  
+  - 複数広告表示 初期化 API の使用例
+    ```
+    nativeAdRequest = new GNNativeAdRequest(this, "YOUR_SSP_APP_ID,YOUR_SSP_APP_ID2,YOUR_SSP_APP_ID3,...");
+    ```  
+
 thisパラメータは、アプリのContextを設定します。  
 `YOUR_SSP_APP_ID` は、Geniee内での枠の管理IDを設定します。
 
