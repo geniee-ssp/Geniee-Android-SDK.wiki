@@ -64,7 +64,13 @@ Initialize SDK with the global App.
   - Example for using Initialize API  
     ```
     nativeAdRequest = new GNNativeAdRequest(this, "YOUR_SSP_APP_ID");
+    ``` 
+
+  - multiAd Example for using Initialize API 
+    ```
+    nativeAdRequest = new GNNativeAdRequest(this, "YOUR_SSP_APP_ID,YOUR_SSP_APP_ID2,YOUR_SSP_APP_ID3,...");
     ```  
+
 thisParameter sets Context of App.  
 `YOUR_SSP_APP_ID` sets managementID of AdZones in Geniee.  
 
