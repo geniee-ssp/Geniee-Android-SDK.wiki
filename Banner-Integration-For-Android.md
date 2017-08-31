@@ -162,7 +162,11 @@ public class GNAdSampleBanner extends ActionBarActivity {
 - `GNAdEventListener`のインターフェース関数実装し、広告処理サイクルイベントを受け取ります。
 
     ```java
-public interface GNAdEventListener {
+        adView.setListener(this);
+    ```
+
+    ```java
+    public interface GNAdEventListener {
 
     /**
      * Call when GNAdView loaded ad data and first banner is shown.
@@ -199,7 +203,7 @@ public interface GNAdEventListener {
      * @param landingURL
      */
     boolean onShouldStartInternalBrowserWithClick(String landingURL);
-}
+    }
     ```
 
 ### ランディングページの画面遷移の制御
