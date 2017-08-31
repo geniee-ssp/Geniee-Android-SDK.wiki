@@ -162,7 +162,7 @@ public class GNAdSampleBanner extends ActionBarActivity {
 - `GNAdEventListener`のインターフェース関数実装し、広告処理サイクルイベントを受け取ります。
 
     ```java
-        adView.setListener(this);
+    adView.setListener(this);
     ```
 
     ```java
