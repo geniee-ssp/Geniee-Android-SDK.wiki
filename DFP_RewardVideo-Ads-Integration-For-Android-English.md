@@ -92,7 +92,8 @@ The Google Play Services SDK installation procedure is as follows.
 	```
 	allprojects {
 		repositories {
-			jcenter()        	
+			jcenter()
+			google()        	
 			// GenieeSDK
 			maven { 
 			    url 'https://raw.github.com/geniee-ssp/Geniee-Android-SDK/master/repository'
