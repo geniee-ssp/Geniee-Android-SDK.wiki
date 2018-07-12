@@ -23,6 +23,10 @@
 	  - [[Nend|RewardVideo-Ads-Integration-ADNW-Nend-For-Android]]
 	  - [[AMoAd|RewardVideo-Ads-Integration-ADNW-Amoad-For-Android]]
 
+	  
+### 第三者SDKの広告配信
+  - [[DFP SDK 経由 Geniee 広告の配信|DFP_RewardVideo-Ads-Integration-For-Android]]
+
 ### 広告配信の最適化
   - [[広告配信の最適化|Optimization-For-Android]]
 
@@ -53,6 +57,9 @@
 	  - [[Vungle|RewardVideo-Ads-Integration-ADNW-Vungle-For-Android-English]]
 	  - [[Nend|RewardVideo-Ads-Integration-ADNW-Nend-For-Android-English]]
 	  - [[AMoAd|RewardVideo-Ads-Integration-ADNW-Amoad-For-Android-English]]
+
+### Third party SDK ad delivery
+  - [[Distribution of Geniee advertisements via DFP SDK|DFP_RewardVideo-Ads-Integration-For-Android-English]]
 
 ### Optimization for Ad delivery
   - [[Optimization for Ad delivery|Optimization-For-Android-english]]

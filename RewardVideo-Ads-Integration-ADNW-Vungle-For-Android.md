@@ -1,6 +1,6 @@
-## 全アドネットワークの一括実装
+## Vungleの一括実装
 
-動画リワード広告のメディエーション設定をするための、全アドネットワーク一括実装手順を記載します。
+動画リワード広告のメディエーション設定をするための、Vungleの実装手順を記載します。
 スタートアップガイドや動画リワード広告の実装については、以下の実装手順を参照して下さい。<br>
 [スタートアップ](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)<br>
 [動画リワード広告の実装](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/RewardVideo-Ads-Integration-For-Android)
