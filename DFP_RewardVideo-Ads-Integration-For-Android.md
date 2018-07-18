@@ -254,18 +254,10 @@ DFPの動画リワードがLoad失敗になった場合に、Geniee SDKを呼び
                    break;
             }
             Log.w(TAG, "onRewardedVideoAdFailedToLoad: RewardVideo loading Failed( Code:" + errorCode + " Massage:" + errorMassage + ")");
-            mLogArrayList.add(statusMessage("RewardVideo loading Failed( Code:" + errorCode + " Massage:" + errorMassage + ")"));
-            mLogAdapter.notifyDataSetChanged();
             
             //Geniee SDK Load
             if(mGNReward != null){
                 mGNReward.loadRequest();
-            } else {
-                // Load button enabled
-                enableButton(mLoadRequestBtn);
-                // Disable ad play button
-
-                disableButton(mShowBtn);
             }
         }
     ```
@@ -280,9 +272,6 @@ DFPの動画リワードがLoad失敗になった場合に、Geniee SDKを呼び
             mReward.show();
         } else if (mGNReward != null && mGNReward.canShow()) {
             mGNReward.show();
-        } else {
-            mLogArrayList.add(statusMessage("RwardVideo is loading"));
-            mLogAdapter.notifyDataSetChanged();
         }
        
     ```
