@@ -177,3 +177,195 @@ Download Geniee Android SDK from the following URL.
 You can mediate DFP by calling it with the UnitID of the video rewinding mediated in DFP's management screen. <br>
 For details on how to implement DFP video reward, please refer to the following site. <br>
 [https://developers.google.com/mobile-ads-sdk/docs/dfp/android/rewarded-video](https://developers.google.com/mobile-ads-sdk/docs/dfp/android/rewarded-video)
+
+
+## Correspondence when the DFP video reward ad becomes No fill
+If DFP's video reward fails to load, you can prevent the vacancy of ads by calling Geniee SDK. The implementation procedure is as follows.
+
+1. Import the `GNSVideoReward` of Geniee SDK.
+
+    ```
+	import jp.co.geniee.gnadsdk.rewardvideo.GNSRewardVideoAd;
+	import jp.co.geniee.gnadsdk.rewardvideo.GNSRewardVideoAdListener;
+	import jp.co.geniee.gnadsdk.rewardvideo.GNSVideoRewardData;
+	import jp.co.geniee.gnadsdk.rewardvideo.GNSVideoRewardException;
+    ```
+
+2. Create an instance of `GNSRewardVideoAd` in Geniee SDK by specifying` ZoneID`.
+
+	```
+   private GNSRewardVideoAd mReward;
+   private GNSRewardVideoAd mGNReward;
+
+   setContentView(R.layout.activity_main);
+   mReward = MobileAds.getRewardedVideoAdInstance(this);
+   mGNReward = new GNSRewardVideoAd("YOUR_SSP_APP_ID", MainActivity.this);
+	```
+
+3. Implement the Geniee SDK `GNAdVideoListener` interface.
+
+	```
+	mReward.setRewardVideoAdListener(new GNSRewardVideoAdListener() {
+	   @Override
+	   public void rewardVideoAdDidReceiveAd() {
+	       Log.i("GNSReward", "Video ad is loading");
+	   }
+	   @Override
+	   public void rewardVideoAdDidStartPlaying(GNSVideoRewardData data) {
+	       Log.i("GNSReward", "Video ad playback start(" + data.adName + ")");
+	   }
+	   @Override
+	   public void didRewardUserWithReward(GNSVideoRewardData data) {
+	       Log.i("GNSReward", "Give users a reward(" +
+	       	data.adName + " " + 
+	       	data.amount + data.type + ")");
+	   }
+	   @Override
+	   public void rewardVideoAdDidClose(GNSVideoRewardData data) {
+	       Log.i("GNSReward", "Video ad has been closed(" + data.adName + ")");
+	   }
+	   @Override
+	   public void didFailToLoadWithError(GNSVideoRewardException e) {
+	       Log.i("GNSReward", "Video ad load failed.(" + e.getAdnetworkName() +
+	       	" Code:" + e.getCode() + " " +
+	       	 e.getMessage());
+	   }
+	});
+
+	```
+
+4. Implement the `loadRequest` method of the Geniee SDK RewardVideo on the method` onRewardedVideoAdFailedToLoad `which is invoked if DFP Load fails.
+
+    
+    ```
+    @Override
+        public void onRewardedVideoAdFailedToLoad(int errorCode) {
+            String errorMassage = "";
+            switch (errorCode){
+               case PublisherAdRequest.ERROR_CODE_INTERNAL_ERROR:
+                   errorMassage = "Something happened internally; for instance, an invalid response was received from the ad server";
+                   break;
+               case PublisherAdRequest.ERROR_CODE_INVALID_REQUEST:
+                   errorMassage = "The ad request was invalid for instance, the ad unit ID was incorrect";
+                   break;
+               case PublisherAdRequest.ERROR_CODE_NETWORK_ERROR:
+                   errorMassage = "The ad request was unsuccessful due to network connectivit";
+                   break;
+               case PublisherAdRequest.ERROR_CODE_NO_FILL:
+                   errorMassage = "The ad request was successful, but no ad was returned due to lack of ad inventory";
+                   break;
+            }
+            Log.w(TAG, "onRewardedVideoAdFailedToLoad: RewardVideo loading Failed( Code:" + errorCode + " Massage:" + errorMassage + ")");
+            mLogArrayList.add(statusMessage("RewardVideo loading Failed( Code:" + errorCode + " Massage:" + errorMassage + ")"));
+            mLogAdapter.notifyDataSetChanged();
+            
+            //Geniee SDK Load
+            if(mGNReward != null){
+                mGNReward.loadRequest();
+            } else {
+                // Load button enabled
+                enableButton(mLoadRequestBtn);
+                // Disable ad play button
+
+                disableButton(mShowBtn);
+            }
+        }
+    ```
+
+	- If you want to show another RewardVideo after the completion of playback of one RewardVideo, you need to make a load request again.
+
+5. Check that loadAd / loadRequest is completed in the order of DFP → Geniee SDK and display the RewardVideo by `show` method.
+
+
+    
+    ```
+        if (mReward.isLoaded()) {
+            disableButton(mShowBtn);
+            mReward.show();
+        } else if (mGNReward != null && mGNReward.canShow()) {
+            disableButton(mShowBtn);
+            mGNReward.show();
+        } else {
+            mLogArrayList.add(statusMessage("RwardVideo is loading"));
+            mLogAdapter.notifyDataSetChanged();
+        }
+       
+    ```
+	- Please be sure to execute show after loading DFP.
+
+6. Grant the user with the Geniee SDK callback method didRewardUserWithReward.
+
+
+	```
+	@Override
+    public void didRewardUserWithReward(GNSVideoRewardData data) {
+      Log.i("GNSReward", "Video ad load failed.(" + e.getAdnetworkName() +
+	       	" Code:" + e.getCode() + " " +
+	       	 e.getMessage());
+    }
+	```
+	
+	- To maximize revenue with Genie's RewardVideo Advertisement it is important to remunerate RewardVideo viewers. The GNSAdReward method contains the following items:
+
+		- reward.type: Set reward type in SSP
+		- reward.amount: setting reward amount at SSP
+
+7. We will link the activity life cycle to the process. This stitching is used to control stop and restart of advertisements.
+    
+    ```
+	 @Override
+    protected void onStart() {
+        super.onStart();
+        if (mGNReward != null) {
+            mGNReward.onStart();
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (mReward != null) {
+            mReward.resume(this);
+        }
+        if (mGNReward != null) {
+            mGNReward.onResume();
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        if (mReward != null) {
+            mReward.pause(this);
+        }
+        if (mGNReward != null) {
+            mGNReward.onPause();
+        }
+        super.onPause();
+    }
+
+    @Override
+    protected void onStop() {
+        if (mGNReward != null) {
+            mGNReward.onStop();
+        }
+        super.onStop();
+    }
+
+
+    @Override
+    protected void onDestroy() {
+        if (mReward != null) {
+            mReward.destroy(this);
+        }
+        if (mGNReward != null) {
+            mGNReward.onDestroy();
+        }
+        super.onDestroy();
+    }
+    ```
+
+- Also be sure to link DFP life cycle events.
+- When using video rewind for the whole application
+Please exclude the implementation of mReward.onDestroy ().
+Implementing mReward.onDestroy () destroys the data in the video reward.
+
