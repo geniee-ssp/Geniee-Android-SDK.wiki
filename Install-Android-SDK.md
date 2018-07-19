@@ -42,7 +42,7 @@ allprojects {
 
  ```
     dependencies {
-        implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.0'
+        implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.1'
     }
     
  ```
@@ -72,7 +72,7 @@ allprojects {
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 	    
 	    //Geniee SDK
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.1'
 	}
  ```
  
@@ -97,7 +97,7 @@ allprojects {
   - libs フォルダに GenieeAdsSDK / jar ファイルをコピーします。
     - `GNAdSDK-<version_number>.jar`
   - `app/build.gradle`の'dependencies'に追加します。
-    - `implementation files('libs/GNAdSDK-3.1.-.jar')`
+    - `implementation files('libs/GNAdSDK-3.1.1.jar')`
   - 'Project Structure'の'Dependencies'に追加されていることを確認します。
 
 ![image](images/add-sdk.png)
@@ -106,9 +106,8 @@ allprojects {
     dependencies {
         implementation fileTree(include: ['*.jar'], dir: 'libs')
         implementation 'com.android.support:appcompat-v7:26.1.0'
-        implementation 'com.android.support.constraint:constraint-layout:1.1.0-alpha7'
+        implementation 'com.android.support.constraint:constraint-layout:1.1.1'
         implementation 'com.google.android.gms:play-services-ads:15.0.1'
-        implementation files('libs/GNAdSDK-3.1.0.jar')
     }
 ```
 
@@ -128,6 +127,7 @@ allprojects {
 		<activity android:name="jp.co.geniee.gnadsdk.banner.GNAdWebActivity"
 		android:label="@string/app_name" android:screenOrientation="portrait"/>
 		```
+		
     	- Interstitialの場合
     	
 		```
@@ -137,6 +137,7 @@ allprojects {
 		android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" 
 		android:screenOrientation="behind"/>
 		```
+		
     	- Videoの場合
 
 		```
@@ -146,6 +147,7 @@ allprojects {
 		android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" 
 		android:screenOrientation="unspecified"/>
 		```
+		
     	- 動画リワードの場合<br>
 		[[動画リワード広告|RewardVideo-Ads-Integration-For-Android]]で記載。
     	
