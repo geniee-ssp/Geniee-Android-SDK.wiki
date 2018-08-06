@@ -78,10 +78,10 @@
 		   
 	    // Geniee
 	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.0' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:2.1.0'
 	    
 	    // Vungle
-	    implementation 'com.google.android.gms:play-services-gcm:15.0.1'2.1.0'
+	    implementation 'com.google.android.gms:play-services-gcm:15.0.1'
     }
  ```
 
