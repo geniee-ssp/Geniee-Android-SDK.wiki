@@ -56,7 +56,7 @@ The Google Play Services SDK installation procedure is as follows.
 	| [AppLovin](RewardVideo-Ads-Integration-ADNW-Applovin-For-Android-English) | 8.0.1 | 
 	| [Unity Ads](RewardVideo-Ads-Integration-ADNW-UnityAds-For-Android-English) | 2.2.1 | 
 	| [AdColony](RewardVideo-Ads-Integration-ADNW-AdColony-For-Android-English) | 3.3.3 | 
-	| [CAReward](RewardVideo-Ads-Integration-ADNW-CAReward-For-Android-English) | 2.0.0 | 
+	| [CAReward](RewardVideo-Ads-Integration-ADNW-CAReward-For-Android-English) | 2.4.0 | 
 	| [Tapjoy](RewardVideo-Ads-Integration-ADNW-Tapjoy-For-Android-English) | 11.12.2 | 
 	| [Vungle](RewardVideo-Ads-Integration-ADNW-Vungle-For-Android-English) | 6.2.5 | 
 	| [Nend](RewardVideo-Ads-Integration-ADNW-Nend-For-Android-English) | 4.0.4 | 
