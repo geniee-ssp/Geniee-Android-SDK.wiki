@@ -42,7 +42,7 @@ allprojects {
 
  ```
     dependencies {
-        implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.1'
+        implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.3'
     }
     
  ```
@@ -72,7 +72,7 @@ allprojects {
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 	    
 	    //Geniee SDK
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.1'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.3'
 	}
  ```
  

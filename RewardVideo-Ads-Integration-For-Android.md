@@ -41,7 +41,7 @@ GenieeSDKでは、メディエーション機能により各アドネットワ�
 	| [AppLovin](RewardVideo-Ads-Integration-ADNW-Applovin-For-Android) | 8.0.1 | 
 	| [Unity Ads](RewardVideo-Ads-Integration-ADNW-UnityAds-For-Android) | 2.2.1 | 
 	| [AdColony](RewardVideo-Ads-Integration-ADNW-AdColony-For-Android) | 3.3.3 | 
-	| [CAReward](RewardVideo-Ads-Integration-ADNW-CAReward-For-Android) | 2.0.0 | 
+	| [CAReward](RewardVideo-Ads-Integration-ADNW-CAReward-For-Android) | 2.4.0 | 
 	| [Tapjoy](RewardVideo-Ads-Integration-ADNW-Tapjoy-For-Android) | 11.12.2 | 
 	| [Vungle](RewardVideo-Ads-Integration-ADNW-Vungle-For-Android) | 6.2.5 | 
 	| [Nend](RewardVideo-Ads-Integration-ADNW-Nend-For-Android) | 4.0.4 | 

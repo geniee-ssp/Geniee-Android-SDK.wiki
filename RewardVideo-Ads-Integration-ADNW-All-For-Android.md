@@ -21,7 +21,7 @@
 	- `libs` フォルダーが存在しない場合、必要に応じて作成します。
 	- `libs` フォルダ`RewardVideo-Adnws-Android-SDK`の以下ファイルをコピーします。
 	    - AMoAd-5.2.1.jar
-	    - MediaSDK\_ver\_2\_0\_0.jar
+	    - MediaSDK\_ver\_2\_4\_0.jar
 
 1. `Project>build.gradle`の`allprojects>repositories`に以下を追加します。
 
@@ -62,7 +62,7 @@ allprojects {
     	implementation 'com.android.support.constraint:constraint-layout:1.1.1'
 	    
     	// Geniee
-    	implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.1.0'
+    	implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.2.0'
 	    
     	// Nend
     	implementation 'com.android.support:recyclerview-v7:26.1.0'
@@ -120,8 +120,8 @@ allprojects {
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 	    
 		// Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.0' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.1.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.3' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.2.0'
 	    
 	    // Nend
 	    implementation 'com.android.support:recyclerview-v7:26.1.0'
@@ -155,19 +155,19 @@ allprojects {
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに`GNSRewardAdapter`フォルダ配下の以下ファイルをコピーします。
   
-	    - GNSRewardAdapter-AdColony2.1.0.jar
-	    - GNSRewardAdapter-Amoad2.1.0.jar
-	    - GNSRewardAdapter-AppLovin2.1.0.jar
-	    - GNSRewardAdapter-CAReward2.1.0.jar
-	    - GNSRewardAdapter-Maio2.1.0.jar
-	    - GNSRewardAdapter-Nend2.1.0.jar
-	    - GNSRewardAdapter-Tapjoy2.1.0.jar
-	    - GNSRewardAdapter-UnityAds2.1.0.jar
-	    - GNSRewardAdapter-Vungle2.1.0.jar
+	    - GNSRewardAdapter-AdColony2.2.0.jar
+	    - GNSRewardAdapter-Amoad2.2.0.jar
+	    - GNSRewardAdapter-AppLovin2.2.0.jar
+	    - GNSRewardAdapter-CAReward2.2.0.jar
+	    - GNSRewardAdapter-Maio2.2.0.jar
+	    - GNSRewardAdapter-Nend2.2.0.jar
+	    - GNSRewardAdapter-Tapjoy2.2.0.jar
+	    - GNSRewardAdapter-UnityAds2.2.0.jar
+	    - GNSRewardAdapter-Vungle2.2.0.jar
   - `libs` フォルダに`RewardVideo-Adnws-Android-SDK`フォルダ配下の以下ファイルをコピーします。
   
 	    - AMoAd-5.2.1.jar
-	    - MediaSDK\_ver\_2\_0\_0.jar
+	    - MediaSDK\_ver\_2\_4\_0.jar
 	    - VNG-moat-mobile-app-kit-2.2.0.jar
 	    - adcolony-3.3.3.jar
 	    - android-job-1.2.0.jar
@@ -269,7 +269,7 @@ allprojects {
 			
 		<!-- CAReward-->
 		<activity
-		    android:name="jp.co.mediasdk.mscore.ui.pva.MSPVAActivity"
+		    android:name="jp.co.mediasdk.mscore.ui.videoAd.MSGVAActivity"
 		    android:configChanges="orientation|keyboardHidden|screenSize"
 		    android:hardwareAccelerated="true" />
 			

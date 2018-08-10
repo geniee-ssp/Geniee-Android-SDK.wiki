@@ -32,7 +32,7 @@ allprojects {
  ```
     dependencies {		    
     	// Geniee
-        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-UnityAds:2.1.0'
+        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-UnityAds:2.2.0'
     }
  ```
 
@@ -65,8 +65,8 @@ allprojects {
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 		 // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.0' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-UnityAds:2.1.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.3' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-UnityAds:2.2.0'
     }
  ```
 
@@ -90,7 +90,7 @@ allprojects {
 2. プロジェクトにGNSRewardAdapterを追加します。
   - libs フォルダーが存在しない場合、必要に応じて作成します。
   - libs フォルダに`GNSRewardAdapter`フォルダ配下の以下ファイルをコピーします。<br>
-	    - GNSRewardAdapter-UnityAds2.1.0.jar
+	    - GNSRewardAdapter-UnityAds2.2.0.jar
   - libs フォルダに`RewardVideo-Adnws-Android-SDK`フォルダ配下の以下ファイルをコピーします。<br>
 	    - unity-ads-2.2.1.aar
   - `Project/build.gradle`の`allprojects> repositories`に追加します。
