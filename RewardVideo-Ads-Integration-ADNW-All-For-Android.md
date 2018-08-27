@@ -62,7 +62,7 @@ allprojects {
     	implementation 'com.android.support.constraint:constraint-layout:1.1.1'
 	    
     	// Geniee
-    	implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.2.0'
+    	implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.3.0'
 	    
     	// Nend
     	implementation 'com.android.support:recyclerview-v7:26.1.0'
@@ -120,8 +120,8 @@ allprojects {
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 	    
 		// Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.3' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.2.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.3.0'
 	    
 	    // Nend
 	    implementation 'com.android.support:recyclerview-v7:26.1.0'

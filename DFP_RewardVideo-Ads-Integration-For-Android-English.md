@@ -81,7 +81,7 @@ The Google Play Services SDK installation procedure is as follows.
 
 	```
     dependencies {
-	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPRewardMediationAdapter:1.0.0'
+	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPRewardMediationAdapter:1.1.0'
     }
 	```
 
@@ -131,7 +131,7 @@ The Google Play Services SDK installation procedure is as follows.
 		// Geniee
 	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.0' // GenieeSDK
 	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.1.0'
-	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPRewardMediationAdapter:1.0.0'
+	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPRewardMediationAdapter:1.1.0'
 	    
 	    // Nend
 	    implementation 'com.android.support:recyclerview-v7:26.1.0'
