@@ -46,7 +46,7 @@
     	implementation 'com.android.support.constraint:constraint-layout:1.1.1'
 	    
     	// Geniee
-    	implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Amoad:2.2.0'
+    	implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Amoad:2.3.0'
     }
     
  ```
@@ -81,7 +81,7 @@
 		   
 	    // Geniee
 	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.0' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Amoad:2.2.0'
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Amoad:2.3.0'
     }
  ```
 
@@ -105,7 +105,7 @@
 2. プロジェクトにGNSRewardAdapterを追加します。
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに`GNSRewardAdapter`フォルダ配下の以下ファイルをコピーします。
-	    - GNSRewardAdapter-Amoad2.2.0.jar
+	    - GNSRewardAdapter-Amoad-2.3.0.jar
   - `libs` フォルダに`RewardVideo-Adnws-Android-SDK`フォルダ配下の以下ファイルをコピーします。
 	    - AMoAd-5.2.1.jar
   - `Module/build.gradle`の`dependencies`に追加します。

@@ -33,7 +33,7 @@
  ```
     dependencies {	
     	 // Geniee
-        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Maio:2.2.0'
+        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Maio:2.3.0'
     }
     
  ```
@@ -72,7 +72,7 @@
 		   
 		 // Geniee
 	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.0' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Maio:2.2.0'
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Maio:2.3.0'
     }
  ```
 
@@ -97,7 +97,7 @@
 2. プロジェクトにGNSRewardAdapterを追加します。
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに GNSRewardAdapterの以下ファイルをコピーします。<br>
-	    - GNSRewardAdapter-Maio2.2.0.jar
+	    - GNSRewardAdapter-Maio-2.3.0.jar
   - `libs` フォルダに GNSRewardAdapterの以下ファイルをコピーします。<br>	    - maio-1.1.1.aar
   - `Project/build.gradle`の`allprojects> repositories`に追加します。
 
