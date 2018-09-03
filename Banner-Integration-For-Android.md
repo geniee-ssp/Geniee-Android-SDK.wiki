@@ -71,7 +71,7 @@ startAdLoop() を呼び出すと、GNAdViewは広告のロードを開始し、
     ```
 
 - GNAdSampleBanner の実装例：
-    ```java
+```java
 import jp.co.geniee.gnadsdk.common.GNAdLogger;
 import jp.co.geniee.gnadsdk.banner.GNAdView;
 import jp.co.geniee.gnadsdk.banner.GNAdSize;
@@ -123,7 +123,7 @@ public class GNAdSampleBanner extends ActionBarActivity {
         super.onDestroy();
     }
 }
-    ```
+```
 
 ## 広告のサイズタイプの設定
 
