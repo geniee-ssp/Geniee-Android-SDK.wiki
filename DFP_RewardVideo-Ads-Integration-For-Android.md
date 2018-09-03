@@ -160,7 +160,7 @@ Google Play Services SDKの導入手順は以下の通りです。
 2. プロジェクトにGNSRewardAdapterを追加します。
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに`GNAdDFPRewardMediationAdapter`フォルダ配下の以下ファイルをコピーします。<br>
-	    - GNAdDFPRewardMediationAdapter-1.0.0.jar
+	    - GNAdDFPRewardMediationAdapter-1.1.0.jar
 
   - `Module/build.gradle`の`dependencies`に追加します。
 

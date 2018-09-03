@@ -161,7 +161,7 @@ Download Geniee Android SDK from the following URL.
 2. Add GNSRewardAdapter to the project.
   - If the `libs` folder does not exist, create it as necessary.
   - Copy the following files under the `GNAdDFPRewardMediationAdapter` folder to the` libs` folder. <br>
-	    - GNAdDFPRewardMediationAdapter-1.0.0.jar
+	    - GNAdDFPRewardMediationAdapter-1.1.0.jar
 
   - Add to `dependencies` of` Module / build.gradle`.
 
