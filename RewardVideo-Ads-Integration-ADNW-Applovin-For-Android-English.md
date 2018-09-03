@@ -1,6 +1,6 @@
-## Implementation of Applovin
+## Implementation of AppLovin
 
-Describe the Applovin implementation procedure for mediation setting of RewardVide advertisement.
+Describe the AppLovin implementation procedure for mediation setting of RewardVide advertisement.
 For implementation of the startup guide and RewardVide advertisement, refer to the following implementation procedure. <br>
 [[Startup|The Introduction of Advertising SDK-english]]<br>
 [[Implementation of RewardVide advertisement|RewardVideo-Ads-Integration-For-Android-English]]
@@ -33,7 +33,7 @@ allprojects {
  ```
     dependencies {	
     	// Geniee
-        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Applovin:2.2.0'
+        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AppLovin-2.3.0'
     }
     
  ```
@@ -68,7 +68,7 @@ allprojects {
 		   
 		 // Geniee
 	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.0' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Applovin:2.2.0'
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AppLovin-2.3.0'
     }
  ```
 

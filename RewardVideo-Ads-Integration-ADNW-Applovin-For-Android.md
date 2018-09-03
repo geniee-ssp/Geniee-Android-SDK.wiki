@@ -1,6 +1,6 @@
-## Applovinの実装
+## AppLovinの実装
 
-動画リワード広告のメディエーション設定をするための、Applovinの実装手順を記載します。
+動画リワード広告のメディエーション設定をするための、AppLovinの実装手順を記載します。
 スタートアップガイドや動画リワード広告の実装については、以下の実装手順を参照して下さい。<br>
 [スタートアップ](Install-Android-SDK)<br>
 [動画リワード広告の実装](RewardVideo-Ads-Integration-For-Android)
@@ -32,7 +32,7 @@ allprojects {
  ```
     dependencies {	
     	// Geniee
-        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Applovin:2.2.0'
+        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AppLovin-2.3.0'
     }
     
  ```
@@ -67,7 +67,7 @@ allprojects {
 		   
 		 // Geniee
 	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.0' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Applovin:2.2.0'
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AppLovin-2.3.0'
     }
  ```
 
