@@ -25,7 +25,8 @@
 
 	  
 ### 第三者SDKの広告配信
-  - [[DFP SDK 経由 Geniee 広告の配信|DFP_RewardVideo-Ads-Integration-For-Android]]
+  - [[GoogleMobileAd SDK 経由 Geniee 広告の配信(バナー)|DFP_Banner-Ads-Integration-For-Android]]
+  - [[GoogleMobileAd SDK 経由 Geniee 広告の配信(動画リワード)|DFP_RewardVideo-Ads-Integration-For-Android]]
 
 ### 広告配信の最適化
   - [[広告配信の最適化|Optimization-For-Android]]
@@ -59,7 +60,8 @@
 	  - [[AMoAd|RewardVideo-Ads-Integration-ADNW-Amoad-For-Android-English]]
 
 ### Third party SDK ad delivery
-  - [[Distribution of Geniee advertisements via DFP SDK|DFP_RewardVideo-Ads-Integration-For-Android-English]]
+  - [[Distribution of Geniee ads via GoogleMobileAd SDK (banner) | DFP_Banner-Ads-Integration-For-Android-English]]
+  - [[Distribution of Geniee ads via Google MobileAd SDK (Movie Rewards) | DFP_RewardVideo-Ads-Integration-For-Android-English]]
 
 ### Optimization for Ad delivery
   - [[Optimization for Ad delivery|Optimization-For-Android-english]]

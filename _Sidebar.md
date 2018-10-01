@@ -27,9 +27,8 @@
 	  
 **第三者SDKの広告配信**
 
-  - [[AdMob SDK 経由 Geniee 広告の配信|Admob-Adapter-Integration-For-Android]]
-  - [[Geniee SDK 経由 Admob 広告の配信|Geniee-Mediation-Integration-For-Android-AdMob]]
-  - [[DFP SDK 経由 Geniee 広告の配信|DFP_RewardVideo-Ads-Integration-For-Android]]
+  - [[GoogleMobileAd SDK 経由 Geniee 広告の配信(バナー)|DFP_Banner-Ads-Integration-For-Android]]
+  - [[GoogleMobileAd SDK 経由 Geniee 広告の配信(動画リワード)|DFP_RewardVideo-Ads-Integration-For-Android]]
 
 **広告配信の最適化**
 
