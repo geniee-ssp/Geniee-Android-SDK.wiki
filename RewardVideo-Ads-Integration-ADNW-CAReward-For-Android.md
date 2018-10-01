@@ -41,7 +41,7 @@ allprojects {
 		implementation fileTree(include: ['*.jar'], dir: 'libs')
 		    
 		// Geniee
-		implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-CAReward:2.2.0'
+		implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-CAReward:2.3.0'
     }
     
  ```
@@ -76,8 +76,8 @@ allprojects {
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 	    // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.3' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-CAReward:2.2.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-CAReward:2.3.0'
     }
  ```
 
@@ -102,7 +102,7 @@ allprojects {
 2. プロジェクトにGNSRewardAdapterを追加します。
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに`GNSRewardAdapter`フォルダ配下の以下ファイルをコピーします。<br>
-	    - GNSRewardAdapter-CAReward2.2.0.jar
+	    - GNSRewardAdapter-CAReward-2.3.0.jar
   - `libs` フォルダに`RewardVideo-Adnws-Android-SDK`フォルダ配下の以下ファイルをコピーします。<br>
 	    - MediaSDK\_ver\_2\_4\_0.jar
   - `Module/build.gradle`の`android`と`dependencies`に追加します。

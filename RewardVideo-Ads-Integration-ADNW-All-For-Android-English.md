@@ -63,7 +63,7 @@ Implementation procedure:
 	    implementation 'com.android.support.constraint:constraint-layout:1.1.1'
 	    
 	    // Geniee
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.2.0'
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.3.0'
 	    
 	    // Nend
 	    implementation 'com.android.support:recyclerview-v7:26.1.0'
@@ -122,8 +122,8 @@ Implementation procedure:
 		   
 	    
 	    // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.3' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.2.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.3.0'
 	    
 	    // Nend
 	    implementation 'com.android.support:recyclerview-v7:26.1.0'
@@ -157,15 +157,15 @@ Please check with your sales representative for `Reward Video - Adnws - Android 
   - If the `libs` folder does not exist, create it as necessary.
   - Copy the following files under the `GNSRewardAdapter` folder to the `libs` folder. <br>
   
-	    - GNSRewardAdapter-AdColony2.2.0.jar
-	    - GNSRewardAdapter-Amoad2.2.0.jar
-	    - GNSRewardAdapter-AppLovin2.2.0.jar
-	    - GNSRewardAdapter-CAReward2.2.0.jar
-	    - GNSRewardAdapter-Maio2.2.0.jar
-	    - GNSRewardAdapter-Nend2.2.0.jar
-	    - GNSRewardAdapter-Tapjoy2.2.0.jar
-	    - GNSRewardAdapter-UnityAds2.2.0.jar
-	    - GNSRewardAdapter-Vungle2.2.0.jar
+	    - GNSRewardAdapter-AdColony-2.3.0.jar
+	    - GNSRewardAdapter-Amoad-2.3.0.jar
+	    - GNSRewardAdapter-AppLovin-2.3.0.jar
+	    - GNSRewardAdapter-CAReward-2.3.0.jar
+	    - GNSRewardAdapter-Maio-2.3.0.jar
+	    - GNSRewardAdapter-Nend-2.3.0.jar
+	    - GNSRewardAdapter-Tapjoy-2.3.0.jar
+	    - GNSRewardAdapter-UnityAds-2.3.0.jar
+	    - GNSRewardAdapter-Vungle-2.3.0.jar
   - Copy the following files under the `RewardVideo-Adnws-Android-SDK` folder to the `libs` folder. <br>
   
 	    - AMoAd-5.2.1.jar

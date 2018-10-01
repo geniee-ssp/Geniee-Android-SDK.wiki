@@ -37,7 +37,7 @@ Implementation procedure:
 	```
 	dependencies {	
 	    // Geniee
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:2.2.0'
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:2.3.0'
 	    
 	    // Vungle
 	    implementation 'com.google.android.gms:play-services-gcm:15.0.1'
@@ -77,8 +77,8 @@ Implementation procedure:
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 	    // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.3' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:2.2.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:2.3.0'
 	    
 	    // Vungle
 	    implementation 'com.google.android.gms:play-services-gcm:15.0.1'
@@ -107,7 +107,7 @@ Please check with your sales representative for `Reward Video - Adnws - Android 
 2. Add GNSRewardAdapter to the project.
   - If the `libs` folder does not exist, create it as necessary.
   - Copy the following files under the `GNSRewardAdapter` folder to the `libs` folder. <br>
-	    - GNSRewardAdapter-Vungle2.2.0.jar
+	    - GNSRewardAdapter-Vungle-2.3.0.jar
   - Copy the following files under the `RewardVideo-Adnws-Android-SDK` folder to the `libs` folder. <br>
   	    - VNG-moat-mobile-app-kit-2.2.0.jar<br>
 	    - android-job-1.2.0.jar<br>

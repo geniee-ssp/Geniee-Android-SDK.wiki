@@ -62,7 +62,7 @@ allprojects {
     	implementation 'com.android.support.constraint:constraint-layout:1.1.1'
 	    
     	// Geniee
-    	implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.2.0'
+    	implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.3.0'
 	    
     	// Nend
     	implementation 'com.android.support:recyclerview-v7:26.1.0'
@@ -120,8 +120,8 @@ allprojects {
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 	    
 		// Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.3' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.2.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.3.0'
 	    
 	    // Nend
 	    implementation 'com.android.support:recyclerview-v7:26.1.0'
@@ -155,15 +155,15 @@ allprojects {
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに`GNSRewardAdapter`フォルダ配下の以下ファイルをコピーします。
   
-	    - GNSRewardAdapter-AdColony2.2.0.jar
-	    - GNSRewardAdapter-Amoad2.2.0.jar
-	    - GNSRewardAdapter-AppLovin2.2.0.jar
-	    - GNSRewardAdapter-CAReward2.2.0.jar
-	    - GNSRewardAdapter-Maio2.2.0.jar
-	    - GNSRewardAdapter-Nend2.2.0.jar
-	    - GNSRewardAdapter-Tapjoy2.2.0.jar
-	    - GNSRewardAdapter-UnityAds2.2.0.jar
-	    - GNSRewardAdapter-Vungle2.2.0.jar
+	    - GNSRewardAdapter-AdColony-2.3.0.jar
+	    - GNSRewardAdapter-Amoad-2.3.0.jar
+	    - GNSRewardAdapter-AppLovin-2.3.0.jar
+	    - GNSRewardAdapter-CAReward-2.3.0.jar
+	    - GNSRewardAdapter-Maio-2.3.0.jar
+	    - GNSRewardAdapter-Nend-2.3.0.jar
+	    - GNSRewardAdapter-Tapjoy-2.3.0.jar
+	    - GNSRewardAdapter-UnityAds-2.3.0.jar
+	    - GNSRewardAdapter-Vungle-2.3.0.jar
   - `libs` フォルダに`RewardVideo-Adnws-Android-SDK`フォルダ配下の以下ファイルをコピーします。
   
 	    - AMoAd-5.2.1.jar

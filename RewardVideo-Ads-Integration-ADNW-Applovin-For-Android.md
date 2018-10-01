@@ -1,6 +1,6 @@
-## Applovinの実装
+## AppLovinの実装
 
-動画リワード広告のメディエーション設定をするための、Applovinの実装手順を記載します。
+動画リワード広告のメディエーション設定をするための、AppLovinの実装手順を記載します。
 スタートアップガイドや動画リワード広告の実装については、以下の実装手順を参照して下さい。<br>
 [スタートアップ](Install-Android-SDK)<br>
 [動画リワード広告の実装](RewardVideo-Ads-Integration-For-Android)
@@ -32,7 +32,7 @@ allprojects {
  ```
     dependencies {	
     	// Geniee
-        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Applovin:2.2.0'
+        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AppLovin-2.3.0'
     }
     
  ```
@@ -66,8 +66,8 @@ allprojects {
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 		 // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.3' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Applovin:2.2.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AppLovin-2.3.0'
     }
  ```
 
@@ -92,7 +92,7 @@ allprojects {
 2. プロジェクトにGNSRewardAdapterを追加します。
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに`GNSRewardAdapter`フォルダ配下の以下ファイルをコピーします。<br>
-	    - GNSRewardAdapter-AppLovin2.2.0.jar
+	    - GNSRewardAdapter-AppLovin-2.3.0.jar
   - `libs` フォルダに`RewardVideo-Adnws-Android-SDK`フォルダ配下の以下ファイルをコピーします。<br>
 	    - applovin-sdk-8.0.1.jar
   - `Module/build.gradle`の`dependencies`に追加します。
