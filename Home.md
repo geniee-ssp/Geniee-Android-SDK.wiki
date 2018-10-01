@@ -61,7 +61,7 @@
 
 ### Third party SDK ad delivery
   - [[Distribution of Geniee ads via GoogleMobileAd SDK (banner) | DFP_Banner-Ads-Integration-For-Android-English]]
-  - [[Distribution of Geniee ads via Google MobileAd SDK (Movie Rewards) | DFP_RewardVideo-Ads-Integration-For-Android-English]]
+  - [[Distribution of Geniee ads via Google MobileAd SDK (RewardVideo) | DFP_RewardVideo-Ads-Integration-For-Android-English]]
 
 ### Optimization for Ad delivery
   - [[Optimization for Ad delivery|Optimization-For-Android-english]]
