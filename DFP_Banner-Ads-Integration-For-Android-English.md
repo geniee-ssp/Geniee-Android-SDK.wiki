@@ -95,7 +95,7 @@ The Google Play Services SDK installation procedure is as follows.
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 	    
 		// Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1' // GenieeSDK
 	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPBannerMediationAdapter:1.0.0'
     }
 	```

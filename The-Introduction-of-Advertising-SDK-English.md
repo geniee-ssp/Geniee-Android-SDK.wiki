@@ -42,7 +42,7 @@ allprojects {
 
  ```
 	dependencies {
-		implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.1'
+		implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1'
 	}
     
  ```
