@@ -72,7 +72,7 @@ allprojects {
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 	    
 	    //Geniee SDK
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1'
 	}
  ```
  
@@ -97,7 +97,7 @@ allprojects {
   - libs フォルダに GenieeAdsSDK / jar ファイルをコピーします。
     - `GNAdSDK-<version_number>.jar`
   - `app/build.gradle`の'dependencies'に追加します。
-    - `implementation files('libs/GNAdSDK-3.1.1.jar')`
+    - `implementation files('libs/GNAdSDK-3.2.1.jar')`
   - 'Project Structure'の'Dependencies'に追加されていることを確認します。
 
 ![image](images/add-sdk.png)

@@ -74,7 +74,7 @@ allprojects {
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 	    
 	    //Geniee SDK
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.1.1'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK: 3.2.1'
 	}
  ```
  
@@ -98,7 +98,7 @@ Download Geniee Android SDK from the following URL.
   - Copy the GenieeAdsSDK / jar file to the libs folder.
     - `GNAdSDK- <version_number> .jar`
   - Add to 'dependencies' in `app / build.gradle`.
-    - `implementation files ('libs / GNAdSDK - 3.1. -. jar')`
+    - `implementation files ('libs/GNAdSDK-3.2.1.jar')`
   - Make sure that it is added to 'Dependencies' of 'Project Structure'.
 
 	![image](images/add-sdk.png)
@@ -109,7 +109,7 @@ Download Geniee Android SDK from the following URL.
 	        implementation 'com.android.support:appcompat-v7:26.1.0'
 	        implementation 'com.android.support.constraint:constraint-layout:1.1.1''
 	        implementation 'com.google.android.gms:play-services-ads:15.0.1'
-	        implementation files('libs/GNAdSDK-3.1.0.jar')
+	        implementation files('libs/GNAdSDK-3.2.1.jar')
 	    }
 	```
 
