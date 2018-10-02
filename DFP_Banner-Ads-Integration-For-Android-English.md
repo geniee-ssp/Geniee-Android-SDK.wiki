@@ -28,6 +28,8 @@ The Google Play Services SDK installation procedure is as follows.
 	From the start guide below, you need to install Geniee SDK (`GNAdSDK`) in the application.
 	[Start Guide] (The-Introduction-of-Advertising-SDK-English)
 
+	* When implementing DFP banner mediation, the Geniee SDK must be version 3.2.1 or higher.
+
 - AndroidManifest.xml
 
 	Please set the following permissions to AndroidManifest.xml.	

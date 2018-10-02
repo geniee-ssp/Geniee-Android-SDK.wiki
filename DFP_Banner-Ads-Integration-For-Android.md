@@ -24,8 +24,11 @@ Google Play Services SDKの導入手順は以下の通りです。
 
 - Geniee SDK
 
-	下記スタートガイドより、Geniee SDK(`GNAdSDK`) をアプリに導入する必要があります。  
+	下記スタートガイドより、Geniee SDK(`GNAdSDK`) をアプリに導入する必要があります。 
+	
 	[スタートガイド](Install-Android-SDK)
+	
+	* DFPバナーメディエーションを実施する場合、Geniee SDKはバージョン3.2.1以上である必要があります。 
 	
 - AndroidManifest.xml
 
