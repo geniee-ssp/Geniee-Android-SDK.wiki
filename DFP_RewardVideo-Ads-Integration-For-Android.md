@@ -58,7 +58,7 @@ Google Play Services SDKの導入手順は以下の通りです。
 	| [AdColony](RewardVideo-Ads-Integration-ADNW-AdColony-For-Android) | 3.3.3 | 
 	| [CAReward](RewardVideo-Ads-Integration-ADNW-CAReward-For-Android) | 2.4.0 | 
 	| [Tapjoy](RewardVideo-Ads-Integration-ADNW-Tapjoy-For-Android) | 11.12.2 | 
-	| [Vungle](RewardVideo-Ads-Integration-ADNW-Vungle-For-Android) | 6.2.5 | 
+	| [Vungle](RewardVideo-Ads-Integration-ADNW-Vungle-For-Android) | 6.3.17 | 
 	| [Nend](RewardVideo-Ads-Integration-ADNW-Nend-For-Android) | 4.0.4 | 
 	| [AMoAd](https://github.com/geniee-ssp/RewardVideo-Ads-Integration-ADNW-Amoad-For-Android) | 5.2.1 | 
 	

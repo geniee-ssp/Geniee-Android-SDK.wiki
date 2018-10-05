@@ -59,17 +59,17 @@ allprojects {
  ```
     dependencies {
     	implementation fileTree(include: ['*.jar'], dir: 'libs')
-    	implementation 'com.android.support.constraint:constraint-layout:1.1.1'
+    	implementation 'com.android.support.constraint:constraint-layout:1.1.3'
 	    
     	// Geniee
-    	implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.3.0'
+    	implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.3.1'
 	    
     	// Nend
     	implementation 'com.android.support:recyclerview-v7:26.1.0'
     	implementation 'com.android.support:cardview-v7:26.1.0'
 	
-    	// Vungle
-    	implementation 'com.google.android.gms:play-services-gcm:15.0.1'
+	    // Vungle Optional Google Play Services
+	    implementation 'com.google.android.gms:play-services-location:15.0.1'
     }
     
  ```
@@ -121,14 +121,14 @@ allprojects {
 	    
 		// Geniee
 	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.3.0'
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.3.1'
 	    
 	    // Nend
 	    implementation 'com.android.support:recyclerview-v7:26.1.0'
 	    implementation 'com.android.support:cardview-v7:26.1.0'
 		
-	    // Vungle
-	    implementation 'com.google.android.gms:play-services-gcm:15.0.1'
+	    // Vungle Optional Google Play Services
+	    implementation 'com.google.android.gms:play-services-location:15.0.1'
     }
  ```
  
@@ -155,22 +155,21 @@ allprojects {
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに`GNSRewardAdapter`フォルダ配下の以下ファイルをコピーします。
   
-	    - GNSRewardAdapter-AdColony-2.3.0.jar
-	    - GNSRewardAdapter-Amoad-2.3.0.jar
-	    - GNSRewardAdapter-AppLovin-2.3.0.jar
-	    - GNSRewardAdapter-CAReward-2.3.0.jar
-	    - GNSRewardAdapter-Maio-2.3.0.jar
-	    - GNSRewardAdapter-Nend-2.3.0.jar
-	    - GNSRewardAdapter-Tapjoy-2.3.0.jar
-	    - GNSRewardAdapter-UnityAds-2.3.0.jar
-	    - GNSRewardAdapter-Vungle-2.3.0.jar
+	    - GNSRewardAdapter-AdColony-2.3.1.jar
+	    - GNSRewardAdapter-Amoad-2.3.1.jar
+	    - GNSRewardAdapter-AppLovin-2.3.1.jar
+	    - GNSRewardAdapter-CAReward-2.3.1.jar
+	    - GNSRewardAdapter-Maio-2.3.1.jar
+	    - GNSRewardAdapter-Nend-2.3.1.jar
+	    - GNSRewardAdapter-Tapjoy-2.3.1.jar
+	    - GNSRewardAdapter-UnityAds-2.3.1.jar
+	    - GNSRewardAdapter-Vungle-2.3.1.jar
   - `libs` フォルダに`RewardVideo-Adnws-Android-SDK`フォルダ配下の以下ファイルをコピーします。
   
 	    - AMoAd-5.2.1.jar
 	    - MediaSDK\_ver\_2\_4\_0.jar
 	    - VNG-moat-mobile-app-kit-2.2.0.jar
 	    - adcolony-3.3.3.jar
-	    - android-job-1.2.0.jar
 	    - applovin-sdk-8.0.1.jar
 	    - cat-1.0.5.jar
 	    - converter-gson-2.2.0.jar
@@ -184,7 +183,7 @@ allprojects {
 	    - retrofit-2.2.0.jar
 	    - tapjoyconnectlibrary-11.12.2.jar
 	    - unity-ads-2.2.1.aar
-	    - vungle-android-sdk-6.2.5.jar
+	    - vungle-android-sdk-6.3.17.jar
 
 	    
   - `libs` フォルダに`RewardVideo-Adnws-Android-SDK>AdColony`フォルダ配下の以下フォルダをコピーします。
@@ -224,7 +223,7 @@ allprojects {
 		dependencies {
 			implementation fileTree(include: ['*.jar'], dir: 'libs')
 			implementation 'com.android.support:appcompat-v7:27.1.1'
-			implementation 'com.android.support.constraint:constraint-layout:1.1.2'
+			implementation 'com.android.support.constraint:constraint-layout:1.1.3'
 			    
 			// Maio AAR integration
 			implementation(name: 'maio-1.1.1', ext: 'aar')
@@ -237,8 +236,8 @@ allprojects {
 			implementation 'com.android.support:recyclerview-v7:26.1.0'
 			implementation 'com.android.support:cardview-v7:26.1.0'
 				
-			// Vungle
-			implementation 'com.google.android.gms:play-services-gcm:15.0.1'
+		    // Vungle Optional Google Play Services
+		    implementation 'com.google.android.gms:play-services-location:15.0.1'
 		}
   	  ```
 	    
@@ -314,56 +313,18 @@ allprojects {
     - マニフェストファイルの`<application>`にSDKが使用するアクティビティの情報を記述します。
 			    
 		```
-		<!-- Vungle -->
+		<!--Vungle Activities-->
 		<activity
-		android:name="com.vungle.warren.ui.VungleActivity"
-		android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
-		android:launchMode="singleTop"
-		android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-			
-		<!-- android-job -->
-		<service
-		android:name="com.evernote.android.job.v21.PlatformJobService"
-		android:exported="false"
-		android:permission="android.permission.BIND_JOB_SERVICE" />
-		<service
-		android:name="com.evernote.android.job.v14.PlatformAlarmService"
-		android:exported="false"
-		android:permission="android.permission.BIND_JOB_SERVICE" />
-		<service
-		android:name="com.evernote.android.job.v14.PlatformAlarmServiceExact"
-		android:exported="false" />
-		<receiver
-		android:name="com.evernote.android.job.v14.PlatformAlarmReceiver"
-		android:exported="false" >
-		<intent-filter>
-		    <!-- Keep the filter for legacy intents -->
-		    <action android:name="com.evernote.android.job.v14.RUN_JOB" />
-		    <action android:name="net.vrallev.android.job.v14.RUN_JOB" />
-		</intent-filter>
-		</receiver>
-		<receiver
-		android:name="com.evernote.android.job.JobBootReceiver"
-		android:exported="false" >
-		<intent-filter>
-		    <action android:name="android.intent.action.BOOT_COMPLETED" />
-		    <action android:name="android.intent.action.QUICKBOOT_POWERON" />
-		    <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
-		    <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-		</intent-filter>
-		</receiver>
-		<service
-		android:name="com.evernote.android.job.gcm.PlatformGcmService"
-		android:enabled="true"
-		tools:replace="android:enabled">
-		<intent-filter>
-		    <action android:name="com.google.android.gms.gcm.ACTION_TASK_READY" />
-		</intent-filter>
-		</service>
-		<service
-		android:name="com.evernote.android.job.JobRescheduleService"
-		android:exported="false"
-		android:permission="android.permission.BIND_JOB_SERVICE" />
+		 android:name="com.vungle.warren.ui.VungleActivity"
+		 android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+		 android:launchMode="singleTop"
+		 android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
+		<activity
+		 android:name="com.vungle.warren.ui.VungleFlexViewActivity"
+		 android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+		 android:hardwareAccelerated="true"
+		 android:launchMode="singleTop"
+		 android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 		```
 	
 	
@@ -371,11 +332,13 @@ allprojects {
 	
 	
 	    ```
-	    <!--Vungle Required Permissions-->
-	    <uses-permission android:name="android.permission.INTERNET" />
-	    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
-	    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-	    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-	    <uses-permission android:name="android.permission.WAKE_LOCK" />
+		<!--Vungle Required Permissions-->
+		<uses-permission android:name="android.permission.INTERNET" />
+		<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
+		<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+		<!--Optional Permissions-->
+		<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 	    ```
 	</details>

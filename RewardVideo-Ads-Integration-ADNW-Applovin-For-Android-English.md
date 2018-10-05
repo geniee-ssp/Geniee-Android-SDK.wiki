@@ -33,7 +33,7 @@ allprojects {
  ```
     dependencies {	
     	// Geniee
-        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AppLovin-2.3.0'
+        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AppLovin-2.3.1'
     }
     
  ```
@@ -68,7 +68,7 @@ allprojects {
 		   
 		 // Geniee
 	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AppLovin-2.3.0'
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AppLovin-2.3.1'
     }
  ```
 
@@ -102,7 +102,7 @@ allprojects {
 		   
 		 // Geniee
 	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.0' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-CAReward:2.3.0'
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-CAReward:2.3.1'
     }
  ```
 
@@ -128,7 +128,7 @@ Please check with your sales representative for `Reward Video - Adnws - Android 
 2. Add GNSRewardAdapter to the project.
   - If the `libs` folder does not exist, create it as necessary.
   - Copy the following files under the `GNSRewardAdapter` folder to the `libs` folder. <br>
-	    - GNSRewardAdapter-AppLovin-2.3.0.jar
+	    - GNSRewardAdapter-AppLovin-2.3.1.jar
   - Copy the following files under the `RewardVideo-Adnws-Android-SDK` folder to the `libs` folder. <br>
 	    - applovin-sdk-8.0.1.jar
   - Add it to `dependencies` of `Module/build.gradle`.

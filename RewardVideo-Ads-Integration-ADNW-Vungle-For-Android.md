@@ -37,10 +37,10 @@
 	```
 	dependencies {	
 	    // Geniee
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:2.3.0'
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:2.3.1'
 	    
-	    // Vungle
-	    implementation 'com.google.android.gms:play-services-gcm:15.0.1'
+	    // Vungle Optional Google Play Services
+	    implementation 'com.google.android.gms:play-services-location:15.0.1'
 	}
 	```
 
@@ -78,10 +78,10 @@
 		   
 	    // Geniee
 	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:2.3.0'
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:2.3.1'
 	    
-	    // Vungle
-	    implementation 'com.google.android.gms:play-services-gcm:15.0.1'
+	    // Vungle Optional Google Play Services
+	    implementation 'com.google.android.gms:play-services-location:15.0.1'
     }
  ```
 
@@ -106,11 +106,9 @@
 2. プロジェクトにGNSRewardAdapterを追加します。
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに`GNSRewardAdapter`フォルダ配下の以下ファイルをコピーします。<br>
-	    - GNSRewardAdapter-Vungle-2.3.0.jar
+	    - GNSRewardAdapter-Vungle-2.3.1.jar
   - `libs` フォルダに`RewardVideo-Adnws-Android-SDK`フォルダ配下の以下ファイルをコピーします。<br>
 	    - VNG-moat-mobile-app-kit-2.2.0.jar<br>
-	    - android-job-1.2.0.jar<br>
-	    - cat-1.0.5.jar<br>
 	    - converter-gson-2.2.0.jar<br>
 	    - fetch-1.1.5.jar<br>
 	    - gson-2.7.jar<br>
@@ -118,14 +116,14 @@
 	    - okhttp-3.7.0.jar<br>
 	    - okio-1.12.0.jar<br>
 	    - retrofit-2.2.0.jar<br>
-	    - vungle-android-sdk-6.2.5.jar<br>
+	    - vungle-android-sdk-6.3.17.jar<br>
   - `Module/build.gradle`の`android`と`dependencies`に追加します。
 
 	```
 	dependencies {
 		implementation fileTree(include: ['*.jar'], dir: 'libs')		
-		// Vungle
-		implementation 'com.google.android.gms:play-services-gcm:15.0.1'
+    	// Vungle Optional Google Play Services
+		implementation 'com.google.android.gms:play-services-location:15.0.1'
 	}
 	```
 
@@ -144,56 +142,18 @@
     - マニフェストファイルの`<application>`にSDKが使用するアクティビティの情報を記述します。
 		
 		```
-		<!-- Vungle -->
+		<!--Vungle Activities-->
 		<activity
-		    android:name="com.vungle.warren.ui.VungleActivity"
-		    android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
-		    android:launchMode="singleTop"
-		    android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-			
-		<!-- android-job -->
-		<service
-		    android:name="com.evernote.android.job.v21.PlatformJobService"
-		    android:exported="false"
-		    android:permission="android.permission.BIND_JOB_SERVICE" />
-		<service
-		    android:name="com.evernote.android.job.v14.PlatformAlarmService"
-		    android:exported="false"
-		    android:permission="android.permission.BIND_JOB_SERVICE" />
-		<service
-		    android:name="com.evernote.android.job.v14.PlatformAlarmServiceExact"
-		    android:exported="false" />
-		<receiver
-		    android:name="com.evernote.android.job.v14.PlatformAlarmReceiver"
-		    android:exported="false" >
-		    <intent-filter>
-		        <!-- Keep the filter for legacy intents -->
-		        <action android:name="com.evernote.android.job.v14.RUN_JOB" />
-		        <action android:name="net.vrallev.android.job.v14.RUN_JOB" />
-		    </intent-filter>
-		</receiver>
-		<receiver
-		    android:name="com.evernote.android.job.JobBootReceiver"
-		    android:exported="false" >
-		    <intent-filter>
-		        <action android:name="android.intent.action.BOOT_COMPLETED" />
-		        <action android:name="android.intent.action.QUICKBOOT_POWERON" />
-		        <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
-		        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-		    </intent-filter>
-		</receiver>
-		<service
-		    android:name="com.evernote.android.job.gcm.PlatformGcmService"
-		    android:enabled="true"
-		    tools:replace="android:enabled">
-		    <intent-filter>
-		        <action android:name="com.google.android.gms.gcm.ACTION_TASK_READY" />
-		    </intent-filter>
-		</service>
-		<service
-		    android:name="com.evernote.android.job.JobRescheduleService"
-		    android:exported="false"
-		    android:permission="android.permission.BIND_JOB_SERVICE" />
+		 android:name="com.vungle.warren.ui.VungleActivity"
+		 android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+		 android:launchMode="singleTop"
+		 android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
+		<activity
+		 android:name="com.vungle.warren.ui.VungleFlexViewActivity"
+		 android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+		 android:hardwareAccelerated="true"
+		 android:launchMode="singleTop"
+		 android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 		```
 	
 
@@ -205,8 +165,10 @@
 		<uses-permission android:name="android.permission.INTERNET" />
 		<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
 		<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-		<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-		<uses-permission android:name="android.permission.WAKE_LOCK" />
+
+		<!--Optional Permissions-->
+		<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 		```
 </details>
     

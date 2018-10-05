@@ -37,10 +37,11 @@ Implementation procedure:
 	```
 	dependencies {	
 	    // Geniee
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:2.3.0'
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:2.3.1'
 	    
-	    // Vungle
-	    implementation 'com.google.android.gms:play-services-gcm:15.0.1'
+	    // Vungle Optional Google Play Services
+	    implementation 'com.google.android.gms:play-services-location:15.0.1'
+
 	}
 	```
 
@@ -78,10 +79,10 @@ Implementation procedure:
 		   
 	    // Geniee
 	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:2.3.0'
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:2.3.1'
 	    
-	    // Vungle
-	    implementation 'com.google.android.gms:play-services-gcm:15.0.1'
+	    // Vungle Optional Google Play Services
+	    implementation 'com.google.android.gms:play-services-location:15.0.1'
     }
  ```
 
@@ -107,11 +108,9 @@ Please check with your sales representative for `Reward Video - Adnws - Android 
 2. Add GNSRewardAdapter to the project.
   - If the `libs` folder does not exist, create it as necessary.
   - Copy the following files under the `GNSRewardAdapter` folder to the `libs` folder. <br>
-	    - GNSRewardAdapter-Vungle-2.3.0.jar
+	    - GNSRewardAdapter-Vungle-2.3.1.jar
   - Copy the following files under the `RewardVideo-Adnws-Android-SDK` folder to the `libs` folder. <br>
   	    - VNG-moat-mobile-app-kit-2.2.0.jar<br>
-	    - android-job-1.2.0.jar<br>
-	    - cat-1.0.5.jar<br>
 	    - converter-gson-2.2.0.jar<br>
 	    - fetch-1.1.5.jar<br>
 	    - gson-2.7.jar<br>
@@ -126,8 +125,9 @@ Please check with your sales representative for `Reward Video - Adnws - Android 
 	```
 	dependencies {
 		implementation fileTree(include: ['*.jar'], dir: 'libs')		
-		// Vungle
-		implementation 'com.google.android.gms:play-services-gcm:15.0.1'
+		// Vungle Optional Google Play Services
+		implementation 'com.google.android.gms:play-services-location:15.0.1'
+
 	}
 	```
 
@@ -145,69 +145,32 @@ Write the necessary information in the manifest file AndroidManifest.xml.
     - Describe the activity information used by the SDK in `<application>` in the manifest file.
 	        
 		```
-		<!-- Vungle -->
+		<!--Vungle Activities-->
 		<activity
-		    android:name="com.vungle.warren.ui.VungleActivity"
-		    android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
-		    android:launchMode="singleTop"
-		    android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-			
-		<!-- android-job -->
-		<service
-		    android:name="com.evernote.android.job.v21.PlatformJobService"
-		    android:exported="false"
-		    android:permission="android.permission.BIND_JOB_SERVICE" />
-		<service
-		    android:name="com.evernote.android.job.v14.PlatformAlarmService"
-		    android:exported="false"
-		    android:permission="android.permission.BIND_JOB_SERVICE" />
-		<service
-		    android:name="com.evernote.android.job.v14.PlatformAlarmServiceExact"
-		    android:exported="false" />
-		<receiver
-		    android:name="com.evernote.android.job.v14.PlatformAlarmReceiver"
-		    android:exported="false" >
-		    <intent-filter>
-		        <!-- Keep the filter for legacy intents -->
-		        <action android:name="com.evernote.android.job.v14.RUN_JOB" />
-		        <action android:name="net.vrallev.android.job.v14.RUN_JOB" />
-		    </intent-filter>
-		</receiver>
-		<receiver
-		    android:name="com.evernote.android.job.JobBootReceiver"
-		    android:exported="false" >
-		    <intent-filter>
-		        <action android:name="android.intent.action.BOOT_COMPLETED" />
-		        <action android:name="android.intent.action.QUICKBOOT_POWERON" />
-		        <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
-		        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-		    </intent-filter>
-		</receiver>
-		<service
-		    android:name="com.evernote.android.job.gcm.PlatformGcmService"
-		    android:enabled="true"
-		    tools:replace="android:enabled">
-		    <intent-filter>
-		        <action android:name="com.google.android.gms.gcm.ACTION_TASK_READY" />
-		    </intent-filter>
-		</service>
-		<service
-		    android:name="com.evernote.android.job.JobRescheduleService"
-		    android:exported="false"
-		    android:permission="android.permission.BIND_JOB_SERVICE" />
+		 android:name="com.vungle.warren.ui.VungleActivity"
+		 android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+		 android:launchMode="singleTop"
+		 android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
+		<activity
+		 android:name="com.vungle.warren.ui.VungleFlexViewActivity"
+		 android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+		 android:hardwareAccelerated="true"
+		 android:launchMode="singleTop"
+		 android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 		```
 	
 
     - Describe the permissions that the SDK uses in the manifest file.
 
-		
 		```
 		<!--Vungle Required Permissions-->
 		<uses-permission android:name="android.permission.INTERNET" />
 		<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
 		<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-		<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-		<uses-permission android:name="android.permission.WAKE_LOCK" />
+
+		<!--Optional Permissions-->
+		<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 		```
 </details>
     

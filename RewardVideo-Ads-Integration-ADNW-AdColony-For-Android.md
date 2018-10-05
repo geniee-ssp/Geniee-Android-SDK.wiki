@@ -36,7 +36,7 @@
  ```
     dependencies {	
     	// Geniee
-        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AdColony:2.3.0'
+        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AdColony:2.3.1'
     }
     
  ```
@@ -76,7 +76,7 @@
 		   
 		 // Geniee
 	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AdColony:2.3.0'
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AdColony:2.3.1'
     }
  ```
  
@@ -100,7 +100,7 @@
 2. プロジェクトにGNSRewardAdapterを追加します。
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに`GNSRewardAdapter`フォルダ配下の以下ファイルをコピーします。<br>
-	    - GNSRewardAdapter-AdColony-2.3.0.jar
+	    - GNSRewardAdapter-AdColony-2.3.1.jar
   - `libs` フォルダに`RewardVideo-Adnws-Android-SDK`フォルダ配下の以下ファイルをコピーします。<br>
 	    - adcolony-3.3.3.jar
   - `libs` フォルダに`RewardVideo-Adnws-Android-SDK>AdColony`フォルダ配下の以下フォルダをコピーします。<br>
@@ -146,3 +146,4 @@
 	        android:hardwareAccelerated="true"/>
 		```
 	
+2.3.1
