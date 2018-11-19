@@ -31,17 +31,19 @@ Use to deliver Android Banner ads following class.
 3. Initialise an instance of `GRIdView`  
     - Initialise API  
     ```java
+    public GNAdView(Context context, GNAdSize adSize) throws IllegalArgumentException
+    ```<br>
+    or<br>
+    ```java
     public GNAdView(Context context, GNAdSize adSize, GNTouchType touchType) throws IllegalArgumentException
     ```
+
     - Example for initialise API  
-    ```java
-    adView = new GNAdView(
-            this,
-            GNAdSize.W320H50,
-            GNTouchType.TAP_AND_FLICK
-    );
-    adView.setAppId("YOUR_SSP_APP_ID");
-    ```
+	```java
+		adView = new GNAdView(this, GNAdSize.W320H50);
+		adView.setAppId("YOUR_SSP_APP_ID");
+	```
+
 context parameter sets the Context of App.  
 adSize parameter sets size type of advertising.  
 touchType parameter sets tab type of advertising.  
@@ -50,7 +52,7 @@ YOUR_SSP_APP_ID sets management ID ad-zone in Geniee.
 4. Add ads to screen  
     ```java
     final LinearLayout layout = (LinearLayout)findViewById(R.id.layout);
-    layout.addView(adView, LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);
+    layout.addView(adView);
     ```
 
 5. At the time of display the activity screen, to load the ad and then displayed.  
@@ -59,11 +61,6 @@ YOUR_SSP_APP_ID sets management ID ad-zone in Geniee.
     ```
 When startAdLoop() is called then GNAdView start to load ads.  
 And it automatically starts the rotation display of advertising.
-
-6. When Activity screen is hidden, it stops the rotation display of advertising.  
-    ```java
-    adView.stopAdLoop();
-    ```
 
 9. At the end of activity screen, it allows to use resources of `GNAdView`.  
     ```java
@@ -86,33 +83,13 @@ public class GNAdSampleBanner extends ActionBarActivity {
         setContentView(R.layout.activity_gnad_sample_banner);
 
         // Initialise a GNAdView
-        adView = new GNAdView(
-                this,
-                GNAdSize.W320H50,
-                GNTouchType.TAP_AND_FLICK
-        );
+        adView = new GNAdView(this, GNAdSize.W320H50);
         adView.setAppId("YOUR_SSP_APP_ID");
         //adView.setLogPriority(GNAdLogger.INFO);
         //adView.setGeoLocationEnable(true);
         // Add AdView to view layer
         final LinearLayout layout = (LinearLayout)findViewById(R.id.AdviewLayout);
         layout.addView(adView, LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if(adView != null){
-            adView.startAdLoop();
-        }
-    }
-
-    @Override
-    protected void onPause() {
-        super.onPause();
-        if(adView != null){
-            adView.stopAdLoop();
-        }
     }
 
     @Override
@@ -144,18 +121,16 @@ You can deploy as icon-based advertising or in-line advertising based on the siz
 From the management screen, you can set the interval of banner rotation advertisement.  
 If you set it, it automatically show the interval specified number of seconds (30 to 120).  
 If you want to stop the refresh ; 
+
  - From management screen and disable the "Enable banner rotation".  
  - Call the `stopAdLoop` function.
 
-    ```java
-    @Override
-    protected void onPause() {
-        super.onPause();
-        if(adView != null){
-            adView.stopAdLoop();
-        }
-    }
-    ```
+	```java
+	    if(adView != null){
+	        adView.stopAdLoop();
+	    }
+	    
+	```
 
 ## `GNAdEventListener` Interface
 
@@ -210,6 +185,7 @@ public interface GNAdEventListener {
   it is possible to start in App within browser by using URL of landing page.  
 ・it control the start-up of an external browser by return value of the function.  
 ・If it returns true, you need to request the application side landingURL.  
+
   - false Start-up an external browser  
   - true  Not start-up an external browser
 
@@ -225,13 +201,12 @@ public interface GNAdEventListener {
 You can centering and change the advertising display area in devices.  
 - Example：Set Ad of 320x50 in center. (layout/activity_gnad_sample_banner.xml)
 
-    ```java
-    <LinearLayout
-        android:id="@+id/AdviewLayout"
-        android:layout_width="320dp"
-        android:layout_height="50dp"
-        android:layout_gravity="center_horizontal"
-        android:orientation="vertical">
-    </LinearLayout>
-    ```
+```java
+<LinearLayout
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_gravity="center_horizontal"
+    android:id="@+id/AdviewLayout"></LinearLayout>
+```
 

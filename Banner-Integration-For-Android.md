@@ -31,17 +31,17 @@ Android バナー広告配信には、下記クラスを使用します。
 3. `GNAdView` のインスタンスを初期化します。
     - 初期化 API
     ```java
+    public GNAdView(Context context, GNAdSize adSize) throws IllegalArgumentException
+    ```<br>
+    or<br>
+    ```java
     public GNAdView(Context context, GNAdSize adSize, GNTouchType touchType) throws IllegalArgumentException
     ```
     - 初期化 API の使用例
-    ```java
-    adView = new GNAdView(
-            this,
-            GNAdSize.W320H50,
-            GNTouchType.TAP_AND_FLICK
-    );
-    adView.setAppId("YOUR_SSP_APP_ID");
-    ```
+	```java
+		adView = new GNAdView(this, GNAdSize.W320H50);
+		adView.setAppId("YOUR_SSP_APP_ID");
+	```
 contextパラメータは、アプリのContextを設定します。  
 adSizeパラメータは、広告のサイズタイプを設定します。  
 touchTypeパラメータは、広告のタブタイプを設定します。  
@@ -50,7 +50,7 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 4. 広告を画面に追加します。
     ```java
     final LinearLayout layout = (LinearLayout)findViewById(R.id.layout);
-    layout.addView(adView, LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);
+    layout.addView(adView);
     ```
 
 5. アクティビティ画面を表示時に、広告をロード、表示します。  
@@ -60,17 +60,13 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 startAdLoop() を呼び出すと、GNAdViewは広告のロードを開始し、  
 自動的に広告のローテーション表示を開始します。
 
-6. アクティビティ画面を非表示時に、広告のローテーション表示を停止します。
-    ```java
-    adView.stopAdLoop();
-    ```
-
 9. アクティビティ画面を終了時に、`GNAdView` のリソースを開放します。
     ```java
     adView.clearAdView();
     ```
 
 - GNAdSampleBanner の実装例：
+
 ```java
 import jp.co.geniee.gnadsdk.common.GNAdLogger;
 import jp.co.geniee.gnadsdk.banner.GNAdView;
@@ -86,33 +82,14 @@ public class GNAdSampleBanner extends ActionBarActivity {
         setContentView(R.layout.activity_gnad_sample_banner);
 
         // Initializes a GNAdView
-        adView = new GNAdView(
-                this,
-                GNAdSize.W320H50,
-                GNTouchType.TAP_AND_FLICK
-        );
+        adView = new GNAdView(this, GNAdSize.W320H50);
         adView.setAppId("YOUR_SSP_APP_ID");
         //adView.setLogPriority(GNAdLogger.INFO);
         //adView.setGeoLocationEnable(true);
         // Add AdView to view layer
         final LinearLayout layout = (LinearLayout)findViewById(R.id.AdviewLayout);
-        layout.addView(adView, LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if(adView != null){
-            adView.startAdLoop();
-        }
-    }
-
-    @Override
-    protected void onPause() {
-        super.onPause();
-        if(adView != null){
-            adView.stopAdLoop();
-        }
+        layout.addView(adView);
+        adView.startAdLoop();
     }
 
     @Override
@@ -144,18 +121,15 @@ public class GNAdSampleBanner extends ActionBarActivity {
 管理画面より、バナーローテーション(リフレッシュ)を設定できます。  
 設定した場合、広告が指定した間隔秒数(30 ~ 120)で自動的にリフレッシュします。  
 リフレッシュを停止する場合、下記のいずれか方法で可能です。
+
 - 管理画面より、「Enable banner rotation」を無効に設定します。
 - `stopAdLoop`関数を呼び出します。
 
-    ```java
-    @Override
-    protected void onPause() {
-        super.onPause();
-        if(adView != null){
-            adView.stopAdLoop();
-        }
-    }
-    ```
+	```java
+	    if(adView != null){
+	        adView.stopAdLoop();
+	    }
+	```
 
 ## `GNAdEventListener` インターフェース
 
@@ -213,28 +187,28 @@ public class GNAdSampleBanner extends ActionBarActivity {
 ランディングページのURLを使ってアプリ内ブラウザで起動することが可能です。  
 また、関数の戻り値によって、外部ブラウザの起動を制御します。  
 true を返した場合、アプリ側landingURL をリクエストする必要があります。  
+
 - false 外部ブラウザを起動します。
 - true 外部ブラウザを起動しません。
 
-    ```java
-    @Override
-    public boolean onShouldStartInternalBrowserWithClick(String landingURL) {
-        return false;
-    }
-    ```
+	```java
+	@Override
+	public boolean onShouldStartInternalBrowserWithClick(String landingURL) {
+	    return false;
+	}
+	```
 
 ### 広告表示領域の変更とセンタリング
 
 端末で広告の表示領域を変更、センタリングすることができます。
 - 例：320x50の広告をセンタリングします。(layout/activity_gnad_sample_banner.xml)
 
-    ```java
-    <LinearLayout
-        android:id="@+id/AdviewLayout"
-        android:layout_width="320dp"
-        android:layout_height="50dp"
-        android:layout_gravity="center_horizontal"
-        android:orientation="vertical">
-    </LinearLayout>
-    ```
+```java
+<LinearLayout
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_gravity="center_horizontal"
+    android:id="@+id/AdviewLayout"></LinearLayout>
+```
 
