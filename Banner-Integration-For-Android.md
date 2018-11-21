@@ -43,12 +43,12 @@ Android バナー広告配信には、下記クラスを使用します。
 		```java
 		adView = new GNAdView(this, GNAdSize.W320H50);
 		adView.setAppId("YOUR_SSP_APP_ID");
-		```
+	```
 	
-contextパラメータは、アプリのContextを設定します。  
-adSizeパラメータは、広告のサイズタイプを設定します。  
-touchTypeパラメータは、広告のタブタイプを設定します。  
-YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
+	contextパラメータは、アプリのContextを設定します。  
+	adSizeパラメータは、広告のサイズタイプを設定します。  
+	touchTypeパラメータは、広告のタブタイプを設定します。  
+	YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
 4. 広告を画面に追加します。
     ```java

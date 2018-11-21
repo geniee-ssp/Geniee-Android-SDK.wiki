@@ -31,15 +31,14 @@ Use to deliver Android Banner ads following class.
 3. Initialise an instance of `GRIdView`  
     - Initialise API  
 
-	    ```java
-	    public GNAdView(Context context, GNAdSize adSize) throws IllegalArgumentException
-	    ```
-	    
-	    or<br>
-	    
-	    ```java
-	    public GNAdView(Context context, GNAdSize adSize, GNTouchType touchType) throws IllegalArgumentException
-	    ```
+		```java
+		public GNAdView(Context context, GNAdSize adSize) throws IllegalArgumentException
+		```
+		or
+		```java
+		public GNAdView(Context context, GNAdSize adSize, GNTouchType touchType) throws IllegalArgumentException
+		```
+    
 
     - Example for initialise API  
 		
