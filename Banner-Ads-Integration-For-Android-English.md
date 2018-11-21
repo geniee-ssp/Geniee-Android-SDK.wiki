@@ -71,54 +71,56 @@ And it automatically starts the rotation display of advertising.
     ```
 
 - Example GNAdSampleBanner implementation：
-    ```java
-import jp.co.geniee.gnadsdk.common.GNAdLogger;
-import jp.co.geniee.gnadsdk.banner.GNAdView;
-import jp.co.geniee.gnadsdk.banner.GNAdSize;
-import jp.co.geniee.gnadsdk.banner.GNTouchType;
 
-public class GNAdSampleBanner extends ActionBarActivity {
-    private GNAdView adView;
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_gnad_sample_banner);
-
-        // Initialise a GNAdView
-        adView = new GNAdView(this, GNAdSize.W320H50);
-        adView.setAppId("YOUR_SSP_APP_ID");
-        //adView.setLogPriority(GNAdLogger.INFO);
-        //adView.setGeoLocationEnable(true);
-        // Add AdView to view layer
-        final LinearLayout layout = (LinearLayout)findViewById(R.id.AdviewLayout);
-        layout.addView(adView, LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);
-    }
-
-    @Override
-    protected void onDestroy() {
-        if (null != adView) {
-            adView.clearAdView();
-        }
-        super.onDestroy();
-    }
-}
-    ```
-
+	```java
+	import jp.co.geniee.gnadsdk.common.GNAdLogger;
+	import jp.co.geniee.gnadsdk.banner.GNAdView;
+	import jp.co.geniee.gnadsdk.banner.GNAdSize;
+	import jp.co.geniee.gnadsdk.banner.GNTouchType;
+	
+	public class GNAdSampleBanner extends ActionBarActivity {
+	    private GNAdView adView;
+	
+	    @Override
+	    protected void onCreate(Bundle savedInstanceState) {
+	        super.onCreate(savedInstanceState);
+	        setContentView(R.layout.activity_gnad_sample_banner);
+	
+	        // Initializes a GNAdView
+	        adView = new GNAdView(this, GNAdSize.W320H50);
+	        adView.setAppId("YOUR_SSP_APP_ID");
+	        //adView.setLogPriority(GNAdLogger.INFO);
+	        //adView.setGeoLocationEnable(true);
+	        // Add AdView to view layer
+	        final LinearLayout layout = (LinearLayout)findViewById(R.id.AdviewLayout);
+	        layout.addView(adView);
+	        adView.startAdLoop();
+	    }
+	
+	    @Override
+	    protected void onDestroy() {
+	        if (null != adView) {
+	            adView.clearAdView();
+	        }
+	        super.onDestroy();
+	    }
+	}
+	```
+	
 ## Setting ad size type
 
 You can deploy as icon-based advertising or in-line advertising based on the size type setting of ad inventory.  
 - Banner-based advertising : GNAdSize.W320H50、GNAdSize.W300H250、GNAdSize.W320H100
 - Icon-based advertising : GNAdSize.W57H57、GNAdSize.W76H76
-
-    |  Definition GNAdSize   |   The meaning of definition   |
-    |------------------------|--------------------------|
-    GNAdSize.W320H50 | 320x50
-    GNAdSize.W300H250 | 300x250
-    GNAdSize.W320H100 | 320x100
-    GNAdSize.W57H57 | 57x57
-    GNAdSize.W76H76 | 76x76
-
+	
+|  Definition GNAdSize   |   The meaning of definition   |
+|------------------------|--------------------------|
+GNAdSize.W320H50 | 320x50
+GNAdSize.W300H250 | 300x250
+GNAdSize.W320H100 | 320x100
+GNAdSize.W57H57 | 57x57
+GNAdSize.W76H76 | 76x76
+	
 ## Banner Ads Rotation (Refresh)
 
 From the management screen, you can set the interval of banner rotation advertisement.  
