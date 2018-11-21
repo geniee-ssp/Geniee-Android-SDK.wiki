@@ -30,22 +30,20 @@ Android バナー広告配信には、下記クラスを使用します。
 
 3. `GNAdView` のインスタンスを初期化します。
     - 初期化 API
-    ```java
-    public GNAdView(Context context, GNAdSize adSize) throws IllegalArgumentException
-    ```
-    
+		```java
+		public GNAdView(Context context, GNAdSize adSize) throws IllegalArgumentException
+		```
     <br>or<br>
-    
-    ```java
-    public GNAdView(Context context, GNAdSize adSize, GNTouchType touchType) throws IllegalArgumentException
-    ```
+		```java
+		public GNAdView(Context context, GNAdSize adSize, GNTouchType touchType) throws IllegalArgumentException
+		```
     
     - 初期化 API の使用例
 
-	```java
+		```java
 		adView = new GNAdView(this, GNAdSize.W320H50);
 		adView.setAppId("YOUR_SSP_APP_ID");
-	```
+		```
 	
 contextパラメータは、アプリのContextを設定します。  
 adSizeパラメータは、広告のサイズタイプを設定します。  
