@@ -33,7 +33,7 @@ Android バナー広告配信には、下記クラスを使用します。
 		```java
 		public GNAdView(Context context, GNAdSize adSize) throws IllegalArgumentException
 		```
-		<br>または
+		または
 		```java
 		public GNAdView(Context context, GNAdSize adSize, GNTouchType touchType) throws IllegalArgumentException
 		```
