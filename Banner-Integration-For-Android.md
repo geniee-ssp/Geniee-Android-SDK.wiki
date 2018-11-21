@@ -45,10 +45,10 @@ Android バナー広告配信には、下記クラスを使用します。
 		adView.setAppId("YOUR_SSP_APP_ID");
 	```
 	
-	contextパラメータは、アプリのContextを設定します。  
-	adSizeパラメータは、広告のサイズタイプを設定します。  
-	touchTypeパラメータは、広告のタブタイプを設定します。  
-	YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
+contextパラメータは、アプリのContextを設定します。  
+adSizeパラメータは、広告のサイズタイプを設定します。  
+touchTypeパラメータは、広告のタブタイプを設定します。  
+YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
 4. 広告を画面に追加します。
     ```java
@@ -63,7 +63,7 @@ Android バナー広告配信には、下記クラスを使用します。
 startAdLoop() を呼び出すと、GNAdViewは広告のロードを開始し、  
 自動的に広告のローテーション表示を開始します。
 
-9. アクティビティ画面を終了時に、`GNAdView` のリソースを開放します。
+6. アクティビティ画面を終了時に、`GNAdView` のリソースを開放します。
     ```java
     adView.clearAdView();
     ```
