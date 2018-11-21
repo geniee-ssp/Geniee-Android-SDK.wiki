@@ -32,13 +32,16 @@ Use to deliver Android Banner ads following class.
     - Initialise API  
     ```java
     public GNAdView(Context context, GNAdSize adSize) throws IllegalArgumentException
-    ```<br>
-    or<br>
+    ```
+    
+    <br>or<br>
+    
     ```java
     public GNAdView(Context context, GNAdSize adSize, GNTouchType touchType) throws IllegalArgumentException
     ```
 
     - Example for initialise API  
+	
 	```java
 		adView = new GNAdView(this, GNAdSize.W320H50);
 		adView.setAppId("YOUR_SSP_APP_ID");
