@@ -38,4 +38,4 @@
 
   - [[よくある質問(Ｑ＆Ａ)|QA-For-Android]]
   - [[Debugログ出力|Debug-Log-For-Android]]
-  - [[バグ報告と改善要望|Report-For-Android]]
+  - [[SDKバージョンの確認|Confirm-SDK-Version]]

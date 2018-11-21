@@ -34,6 +34,7 @@
 ### 導入サポート
   - [[よくある質問(Ｑ＆Ａ)|QA-For-Android]]
   - [[Debugログ出力|Debug-Log-For-Android]]
+  - [[SDKバージョンの確認|Confirm-SDK-Version]]
  
 ## English
 
@@ -69,4 +70,5 @@
 ### Introduction Support
   - [[Frequently Asked Questions(Q&A)|QA-For-Android-english]]
   - [[Debug log outputs|Debug-Log-For-Android-english]]
+  - [[Confirm SDK Version|Confirm-SDK-Version-English]]
 
