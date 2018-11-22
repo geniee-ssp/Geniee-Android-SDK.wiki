@@ -24,6 +24,48 @@ The Google Play Services SDK installation procedure is as follows.
   - If it have already installed the Google Play Services SDK, no addition is required.
     - Google Developers offcial site[Setting Up Google Play Services](https://developers.google.com/android/guides/setup)
 
+<details><summary>Points to note when introducing play-services-ads:17.0.0 or later</summary>
+
+
+If you are introducing `play-services-ads: 17.0.0`, the application crashes unless you include the admob or Google Ad Manager tag in AndroidManifest.xml.
+
+- Tag of admob
+
+	```
+	<manifest>
+	    <application>
+	        <!-- TODO: Replace with your real AdMob app ID -->
+	        <meta-data
+	            android:name="com.google.android.gms.ads.APPLICATION_ID"
+	            android:value="ca-app-pub-################~##########"/>
+	    </application>
+	</manifest>
+	```
+
+- Tag of Google Ad Manager
+
+	```
+	<manifest>
+	    <application>
+	        <meta-data
+	            android:name="com.google.android.gms.ads.AD_MANAGER_APP"
+	            android:value="true"/>
+	    </application>
+	</manifest>
+	```
+
+- When not using admob or Google Ad Manager
+
+	If you do not use admob or Google Ad Manager (when using the Geniee SDK by itself), do not implement `com.google.android.gms:play-services-ads`, but instead call` Module>build.gradle` Add the following to `dependencies`.
+	
+	```
+	dependencies {
+	    implementation 'com.google.android.gms:play-services-ads-identifier:16.0.0'
+	}
+	```
+
+</details>
+
 ## Introducing libraries in Maven
 1. Add the following to `allprojects> repositories` in` Project> build.gradle`.
 
