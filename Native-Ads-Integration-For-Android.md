@@ -118,7 +118,11 @@ thisパラメータは、アプリのContextを設定します。
         nativeAdRequest = new GNNativeAdRequest(this, "YOUR_SSP_APP_ID");
         nativeAdRequest.setAdListener(this);
         //nativeAdRequest.setGeoLocationEnable(true);
-        nativeAdRequest.loadAds(this);
+        if (zoneId.split(",").length > 1) {
+            nativeAdRequest.multiLoadAds(this);
+        } else {
+            nativeAdRequest.loadAds(this);
+        }
     }
 
     @Override
