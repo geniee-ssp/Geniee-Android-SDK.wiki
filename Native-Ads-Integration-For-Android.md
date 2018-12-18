@@ -285,3 +285,6 @@ String optout_url = nativeAd.optout_url;
    nativeAdRequest.multiLoadAds(this);
    ```
 thisパラメータは、アプリのContextを設定します。
+
+
+## 動画ネイティブ広告
