@@ -168,9 +168,9 @@ thisパラメータは、アプリのContextを設定します。
     app_rating | double | アプリの評価
     app_storeURL | String | アプリのストアのURL
     app_targetAge | String | アプリの対象年齢
-    optout_text | String | optoutのテキスト
-    optout_image_url | String | optoutの画像URL
-    optout_url | String | optoutのURL
+    optout_text | String | オプトアウト情報
+    optout_image_url | String | オプトアウト画像URL
+    optout_url | String | オプトアウトページURL
     vast_xml | String | 動画用VastXML
 
 - ListActivity の実装例：
