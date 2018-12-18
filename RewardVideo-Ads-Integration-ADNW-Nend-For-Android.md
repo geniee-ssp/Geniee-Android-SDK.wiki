@@ -12,7 +12,7 @@
 2. 手動でライブラリを導入する
 3. マニフェストファイルの記述
 
-## Mavenでライブラリを導入する
+## Mavenでライブラリを導入する(推奨)
 
 1. `Project>build.gradle`の`allprojects>repositories`に以下を追加します。
 
@@ -37,10 +37,9 @@
  ```
     dependencies {
     	// Geniee
-        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Nend:2.3.1'
+        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Nend:3.0.0'
 	    
 	    // Nend
-	    implementation 'com.android.support:recyclerview-v7:26.1.0'
 	    implementation 'com.android.support:cardview-v7:26.1.0'
     }
  ```
@@ -78,11 +77,10 @@
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 	    // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Nend:2.3.1'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Nend:3.0.0'
 	    
 	    // Nend
-	    implementation 'com.android.support:recyclerview-v7:26.1.0'
 	    implementation 'com.android.support:cardview-v7:26.1.0'
     }
  ```
@@ -107,9 +105,9 @@
 2. プロジェクトにGNSRewardAdapterを追加します。
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに`GNSRewardAdapter`フォルダ配下の以下ファイルをコピーします。<br>
-	    - GNSRewardAdapter-Nend-2.3.1.jar
+	    - GNSRewardAdapter-Nend-3.0.0.jar
   - `libs` フォルダに`RewardVideo-Adnws-Android-SDK`フォルダ配下の以下ファイルをコピーします。<br>
-  	    - nend-sdk-4.0.4.aar
+  	    - nend-sdk-5.0.2.aar
   - `Project/build.gradle`の`allprojects> repositories`に追加します。
 
   
@@ -129,10 +127,10 @@
 			implementation fileTree(include: ['*.jar'], dir: 'libs')
 			 
 			// Nend
-			implementation(name:'nend-sdk-4.0.4', ext:'aar')
+			implementation(name:'nend-sdk-5.0.2', ext:'aar')
 			implementation 'com.android.support:recyclerview-v7:26.1.0'
 			implementation 'com.android.support:cardview-v7:26.1.0'
-    		implementation 'com.android.support.constraint:constraint-layout:1.0.2'
+    		implementation 'com.android.support.constraint:constraint-layout:1.1.3'
 		}
 	    ```
 

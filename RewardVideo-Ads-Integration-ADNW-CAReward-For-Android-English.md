@@ -12,7 +12,7 @@ Implementation procedure:
 2. Manually install the library
 3. Writing the manifest file
 
-## Introducing libraries in Maven
+## Introducing libraries in Maven(Recommend)
 1. Download Geniee Adapter SDK
 
 	- Download Geniee Android SDK from the following URL.
@@ -41,7 +41,7 @@ allprojects {
 		implementation fileTree(include: ['*.jar'], dir: 'libs')
 		    
 		// Geniee
-		implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-CAReward:2.3.1'
+		implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-CAReward:3.0.0'
     }
     
  ```
@@ -77,8 +77,8 @@ allprojects {
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 	    // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-CAReward:2.3.1'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-CAReward:3.0.0'
     }
  ```
 
@@ -104,7 +104,7 @@ Please check with your sales representative for `Reward Video - Adnws - Android 
 2. Add GNSRewardAdapter to the project.
   - If the `libs` folder does not exist, create it as necessary.
   - Copy the following files under the `GNSRewardAdapter` folder to the `libs` folder. <br>
-	    - GNSRewardAdapter-CAReward-2.3.1.jar
+	    - GNSRewardAdapter-CAReward-3.0.0.jar
   - Copy the following files under the `RewardVideo-Adnws-Android-SDK` folder to the `libs` folder. <br>
 	    - MediaSDK\_ver\_2\_4\_0.jar
   - Add it to `dependencies` of `Module/build.gradle`.
@@ -123,14 +123,19 @@ Please check with your sales representative for `Reward Video - Adnws - Android 
 ## Description of manifest file
 Write the necessary information in the manifest file AndroidManifest.xml.
 
-1. Describe the activity information used by the SDK.
-   
-    - Write it in `<application>` of the manifest file.
-  	  
-  	  ```
+1. If you followed the procedure `Installing libraries with Maven`, you do not need to perform this step.
+	
+	
+	<details><summary>Manual introduction procedure here</summary>
+	
+    - Describe the activity information used by the SDK in `<application>` in the manifest file.
+	    
+	    ```
 		<!-- CAReward-->
 		<activity
 		    android:name="jp.co.mediasdk.mscore.ui.videoAd.MSGVAActivity"
 		    android:configChanges="orientation|keyboardHidden|screenSize"
 		    android:hardwareAccelerated="true" />
-  	  ```
+	    ```
+    
+	</details>

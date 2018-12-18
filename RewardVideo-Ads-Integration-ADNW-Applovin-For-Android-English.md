@@ -12,7 +12,7 @@ Implementation procedure:
 2. Manually install the library
 3. Writing the manifest file
 
-## Introducing libraries in Maven
+## Introducing libraries in Maven(Recommend)
 
 1. Add the following to `allprojects>repositories` in `Project>build.gradle`.
 
@@ -33,7 +33,7 @@ allprojects {
  ```
     dependencies {	
     	// Geniee
-        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AppLovin-2.3.1'
+        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AppLovin-3.0.0'
     }
     
  ```
@@ -67,8 +67,8 @@ allprojects {
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 		 // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AppLovin-2.3.1'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AppLovin-3.0.0'
     }
  ```
 
@@ -101,8 +101,8 @@ allprojects {
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 		 // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.0' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-CAReward:2.3.1'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-CAReward:3.0.0'
     }
  ```
 
@@ -128,9 +128,9 @@ Please check with your sales representative for `Reward Video - Adnws - Android 
 2. Add GNSRewardAdapter to the project.
   - If the `libs` folder does not exist, create it as necessary.
   - Copy the following files under the `GNSRewardAdapter` folder to the `libs` folder. <br>
-	    - GNSRewardAdapter-AppLovin-2.3.1.jar
+	    - GNSRewardAdapter-AppLovin-3.0.0.jar
   - Copy the following files under the `RewardVideo-Adnws-Android-SDK` folder to the `libs` folder. <br>
-	    - applovin-sdk-8.0.1.jar
+	    - applovin-sdk-8.1.0.jar
   - Add it to `dependencies` of `Module/build.gradle`.
 
 	```   	
@@ -145,28 +145,36 @@ Please check with your sales representative for `Reward Video - Adnws - Android 
 ## Description of manifest file
 Write the necessary information in the manifest file AndroidManifest.xml.
 
-1. Describe the activity information used by the SDK.
-   
-    - Write it in `<application>` of the manifest file.
-    
-		```
-	    <!-- AppLovin -->
-	    <activity android:name="com.applovin.adview.AppLovinInterstitialActivity" android:configChanges="orientation|screenSize"/>
-	    <activity android:name="com.applovin.adview.AppLovinConfirmationActivity" android:configChanges="orientation|screenSize"/>
-	    <meta-data
-	        android:name="applovin.sdk.key"
-	        android:value="YOUR_APPLOVIN_SDK_KEY_HERE" />
-		```
-
-
-2. Enter the AppLovin key
+1. Enter the AppLovin key
 
     - To use AppLovin, enter the key specified in `YOUR_APPLOVIN_SDK_KEY_HERE`.
 
 		```
-		<meta-data
-		        android:name="applovin.sdk.key"
-		        android:value="YOUR_APPLOVIN_SDK_KEY_HERE" />
+		<application>
+			<meta-data
+			        android:name="applovin.sdk.key"
+			        android:value="YOUR_APPLOVIN_SDK_KEY_HERE" />
+		</application>
 			
 		```
+		
+    - Please contact Salespeople for `Applovin key`.
 	
+2. If you followed the procedure `Installing libraries with Maven`, you do not need to perform this step.
+	
+	
+	<details><summary>Manual introduction procedure here</summary>
+	
+    - Describe the activity information used by the SDK in `<application>` in the manifest file.
+	    
+	    ```
+		<!-- AppLovin -->
+		<activity android:name="com.applovin.adview.AppLovinInterstitialActivity" android:configChanges="orientation|screenSize"/>
+		<activity android:name="com.applovin.adview.AppLovinConfirmationActivity" android:configChanges="orientation|screenSize"/>
+		<meta-data
+			android:name="applovin.sdk.key"
+			android:value="YOUR_APPLOVIN_SDK_KEY_HERE" />
+	    ```
+    
+	</details>
+

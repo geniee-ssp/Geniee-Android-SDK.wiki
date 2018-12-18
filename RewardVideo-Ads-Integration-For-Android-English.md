@@ -12,19 +12,6 @@ For RewardVideo Advertisement, the following implementation preparation is neces
 	From the start guide below, you need to install Geniee SDK (`GNAdSDK`) in the application. 
 	[StartGuide](Install-Android-SDK-English)
 	
-- AndroidManifest.xml
-
-	Please set the following permissions to AndroidManifest.xml.
-	
-	```
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-	```
-	
 - Each Ad Network SDK and adapter
 	
 	For video rewarding, it is necessary to set the SDK for each ad network and the adapter (`GNSRewardAdapter`). <br>
@@ -36,15 +23,15 @@ For RewardVideo Advertisement, the following implementation preparation is neces
 	
 	| AD Network　　　　　　　　　　　　　 | Verified version　　　　|
 	|:-----------|------------:|
-	| [maio](RewardVideo-Ads-Integration-ADNW-Maio-For-Android-English) | 1.1.1 |
-	| [AppLovin](RewardVideo-Ads-Integration-ADNW-Applovin-For-Android-English) | 8.0.1 | 
-	| [Unity Ads](RewardVideo-Ads-Integration-ADNW-UnityAds-For-Android-English) | 2.2.1 | 
-	| [AdColony](RewardVideo-Ads-Integration-ADNW-AdColony-For-Android-English) | 3.3.3 | 
+	| [maio](RewardVideo-Ads-Integration-ADNW-Maio-For-Android-English) | 1.1.6 |
+	| [AppLovin](RewardVideo-Ads-Integration-ADNW-Applovin-For-Android-English) | 8.1.0 | 
+	| [Unity Ads](RewardVideo-Ads-Integration-ADNW-UnityAds-For-Android-English) | 2.3.0 | 
+	| [AdColony](RewardVideo-Ads-Integration-ADNW-AdColony-For-Android-English) | 3.3.5 | 
 	| [CAReward](RewardVideo-Ads-Integration-ADNW-CAReward-For-Android-English) | 2.4.0 | 
-	| [Tapjoy](RewardVideo-Ads-Integration-ADNW-Tapjoy-For-Android-English) | 11.12.2 | 
+	| [Tapjoy](RewardVideo-Ads-Integration-ADNW-Tapjoy-For-Android-English) | 12.0.0 | 
 	| [Vungle](RewardVideo-Ads-Integration-ADNW-Vungle-For-Android-English) | 6.3.17 | 
-	| [Nend](RewardVideo-Ads-Integration-ADNW-Nend-For-Android-English) | 4.0.4 | 
-	| [AMoAd](https://github.com/geniee-ssp/RewardVideo-Ads-Integration-ADNW-Amoad-For-Android-English) | 5.2.1 | 
+	| [Nend](RewardVideo-Ads-Integration-ADNW-Nend-For-Android-English) | 5.0.2 | 
+	| [AMoAd](https://github.com/geniee-ssp/RewardVideo-Ads-Integration-ADNW-Amoad-For-Android-English) | playable-1.0.0 | 
 
 ## Classes and Interfaces
 For Android video ad serving, we use the following classes.

@@ -12,7 +12,7 @@
 2. 手動でライブラリを導入する
 3. マニフェストファイルの記述
 
-## Mavenでライブラリを導入する
+## Mavenでライブラリを導入する(推奨)
 1. `Project>build.gradle`の`allprojects>repositories`に以下を追加します。
 
  ```
@@ -32,7 +32,7 @@ allprojects {
  ```
     dependencies {		    
     	// Geniee
-        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-UnityAds:2.3.1'
+        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-UnityAds:3.0.0'
     }
  ```
 
@@ -65,8 +65,8 @@ allprojects {
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 		 // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-UnityAds:2.3.1'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-UnityAds:3.0.0'
     }
  ```
 
@@ -90,9 +90,9 @@ allprojects {
 2. プロジェクトにGNSRewardAdapterを追加します。
   - libs フォルダーが存在しない場合、必要に応じて作成します。
   - libs フォルダに`GNSRewardAdapter`フォルダ配下の以下ファイルをコピーします。<br>
-	    - GNSRewardAdapter-UnityAds-2.3.1.jar
+	    - GNSRewardAdapter-UnityAds-3.0.0.jar
   - libs フォルダに`RewardVideo-Adnws-Android-SDK`フォルダ配下の以下ファイルをコピーします。<br>
-	    - unity-ads-2.2.1.aar
+	    - unity-ads-2.3.0.aar
   - `Project/build.gradle`の`allprojects> repositories`に追加します。
 		
 		  
@@ -111,7 +111,7 @@ allprojects {
 		dependencies {
 			implementation fileTree(include: ['*.jar'], dir: 'libs')		    		    			 
 			// UnityAds
-			implementation(name: 'unity-ads-2.2.1', ext: 'aar')
+			implementation(name: 'unity-ads-2.3.0', ext: 'aar')
 		}
   	  ```
 

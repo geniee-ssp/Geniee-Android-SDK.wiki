@@ -66,7 +66,7 @@ If you are introducing `play-services-ads: 17.0.0`, the application crashes unle
 
 </details>
 
-## Introducing libraries in Maven
+## Introducing libraries in Maven(Recommend)
 1. Add the following to `allprojects> repositories` in` Project> build.gradle`.
 
 
@@ -84,7 +84,7 @@ allprojects {
 
  ```
 	dependencies {
-		implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.3.0'
+		implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0'
 	}
     
  ```
@@ -116,7 +116,7 @@ allprojects {
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 	    
 	    //Geniee SDK
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK: 3.3.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK: 4.0.0'
 	}
  ```
  
@@ -140,7 +140,7 @@ Download Geniee Android SDK from the following URL.
   - Copy the GenieeAdsSDK / jar file to the libs folder.
     - `GNAdSDK- <version_number> .jar`
   - Add to 'dependencies' in `app / build.gradle`.
-    - `implementation files ('libs/GNAdSDK-3.3.0.jar')`
+    - `implementation files ('libs/GNAdSDK-4.0.0.jar')`
   - Make sure that it is added to 'Dependencies' of 'Project Structure'.
 
 	![image](images/add-sdk.png)
@@ -151,7 +151,6 @@ Download Geniee Android SDK from the following URL.
 	        implementation 'com.android.support:appcompat-v7:26.1.0'
 	        implementation 'com.android.support.constraint:constraint-layout:1.1.1''
 	        implementation 'com.google.android.gms:play-services-ads:15.0.1'
-	        implementation files('libs/GNAdSDK-3.3.0.jar')
 	    }
 	```
 
@@ -160,7 +159,34 @@ Download Geniee Android SDK from the following URL.
 ## Description of manifest file
 Write the necessary information in the manifest file AndroidManifest.xml.
 
-1. Describe the activity information used by the SDK.
+#### `Installing libraries with Maven`, `Installing libraries manually` Writing a common manifest file
+
+1. Describe the Google Play Services SDK information used by the SDK. Write it in `<application>` of the manifest file.
+    
+	```
+	<meta-data android:name="com.google.android.gms.version"
+	android:value="@integer/google_play_services_version"/>
+	```
+	
+2. Other than RewardVideo,There is no problem with either `ACCESS_COARSE_LOCATION` or `ACCESS_FINE_LOCATION` description.
+    - When the position information is not used, description is unnecessary.
+
+	```
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+	```
+
+#### Writing a manifest file when `manually installing libraries` is executed
+
+3. Write the following permissions.
+
+	```
+	<uses-permission android:name="android.permission.INTERNET"/>
+	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+	<uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
+	```
+
+4. Describe the activity information used by the SDK.
     
     - Write it in `<application>` of the manifest file. <br>
     	- For Banner
@@ -191,25 +217,3 @@ Write the necessary information in the manifest file AndroidManifest.xml.
     	- For Reward Video<br>
 		Described in [[RewardVideo|RewardVideo-Ads-Integration-For-Android-English]]
     	
-2. Describe the Google Play Services SDK information used by the SDK. Write it in `<application>` of the manifest file.
-    
-	```
-	<meta-data android:name="com.google.android.gms.version"
-	android:value="@integer/google_play_services_version"/>
-	```
-
-3. Write the following permissions.
-
-	```
-	<uses-permission android:name="android.permission.INTERNET"/>
-	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
-	<uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
-	```
-
-4. Other than RewardVideo,There is no problem with either `ACCESS_COARSE_LOCATION` or `ACCESS_FINE_LOCATION` description.
-    - When the position information is not used, description is unnecessary.
-
-	```
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
-	```

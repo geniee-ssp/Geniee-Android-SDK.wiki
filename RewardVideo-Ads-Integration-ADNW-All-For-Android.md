@@ -11,7 +11,7 @@
 2. 手動でライブラリを導入する
 3. マニフェストファイルの記述
 
-## Mavenでライブラリを導入する
+## Mavenでライブラリを導入する(推奨)
 1. Geniee Adapter SDK のダウンロード
 
 	- 以下の URL から Geniee Android SDK をダウンロードします。
@@ -20,7 +20,7 @@
 	- 必要な`RewardVideo-Adnws-Android-SDK`については、営業担当者にご確認ください。
 	- `libs` フォルダーが存在しない場合、必要に応じて作成します。
 	- `libs` フォルダ`RewardVideo-Adnws-Android-SDK`の以下ファイルをコピーします。
-	    - AMoAd-5.2.1.jar
+	    - AMoAd-playable-1.0.0.jar
 	    - MediaSDK\_ver\_2\_4\_0.jar
 
 1. `Project>build.gradle`の`allprojects>repositories`に以下を追加します。
@@ -62,10 +62,9 @@ allprojects {
     	implementation 'com.android.support.constraint:constraint-layout:1.1.3'
 	    
     	// Geniee
-    	implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.3.1'
+    	implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:3.0.0'
 	    
     	// Nend
-    	implementation 'com.android.support:recyclerview-v7:26.1.0'
     	implementation 'com.android.support:cardview-v7:26.1.0'
 	
 	    // Vungle Optional Google Play Services
@@ -120,11 +119,10 @@ allprojects {
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 	    
 		// Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.3.1'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:3.0.0'
 	    
 	    // Nend
-	    implementation 'com.android.support:recyclerview-v7:26.1.0'
 	    implementation 'com.android.support:cardview-v7:26.1.0'
 		
 	    // Vungle Optional Google Play Services
@@ -155,34 +153,34 @@ allprojects {
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに`GNSRewardAdapter`フォルダ配下の以下ファイルをコピーします。
   
-	    - GNSRewardAdapter-AdColony-2.3.1.jar
-	    - GNSRewardAdapter-Amoad-2.3.1.jar
-	    - GNSRewardAdapter-AppLovin-2.3.1.jar
-	    - GNSRewardAdapter-CAReward-2.3.1.jar
-	    - GNSRewardAdapter-Maio-2.3.1.jar
-	    - GNSRewardAdapter-Nend-2.3.1.jar
-	    - GNSRewardAdapter-Tapjoy-2.3.1.jar
-	    - GNSRewardAdapter-UnityAds-2.3.1.jar
-	    - GNSRewardAdapter-Vungle-2.3.1.jar
+	    - GNSRewardAdapter-AdColony-3.0.0.jar
+	    - GNSRewardAdapter-Amoad-3.0.0.jar
+	    - GNSRewardAdapter-AppLovin-3.0.0.jar
+	    - GNSRewardAdapter-CAReward-3.0.0.jar
+	    - GNSRewardAdapter-Maio-3.0.0.jar
+	    - GNSRewardAdapter-Nend-3.0.0.jar
+	    - GNSRewardAdapter-Tapjoy-3.0.0.jar
+	    - GNSRewardAdapter-UnityAds-3.0.0.jar
+	    - GNSRewardAdapter-Vungle-3.0.0.jar
   - `libs` フォルダに`RewardVideo-Adnws-Android-SDK`フォルダ配下の以下ファイルをコピーします。
   
-	    - AMoAd-5.2.1.jar
+	    - AMoAd-playable-1.0.0.jar
 	    - MediaSDK\_ver\_2\_4\_0.jar
 	    - VNG-moat-mobile-app-kit-2.2.0.jar
-	    - adcolony-3.3.3.jar
-	    - applovin-sdk-8.0.1.jar
+	    - adcolony-3.3.5.jar
+	    - applovin-sdk-8.1.0.jar
 	    - cat-1.0.5.jar
 	    - converter-gson-2.2.0.jar
 	    - fetch-1.1.5.jar
 	    - gson-2.7.jar
 	    - logging-interceptor-3.7.0.jar
-	    - maio-1.1.1.aar
-	    - nend-sdk-4.0.4.aar
+	    - maio-1.1.6.aar
+	    - nend-sdk-5.0.2.aar
 	    - okhttp-3.7.0.jar
 	    - okio-1.12.0.jar
 	    - retrofit-2.2.0.jar
-	    - tapjoyconnectlibrary-11.12.2.jar
-	    - unity-ads-2.2.1.aar
+	    - tapjoyconnectlibrary-12.0.0.jar
+	    - unity-ads-2.3.0.aar
 	    - vungle-android-sdk-6.3.17.jar
 
 	    
@@ -226,18 +224,17 @@ allprojects {
 			implementation 'com.android.support.constraint:constraint-layout:1.1.3'
 			    
 			// Maio AAR integration
-			implementation(name: 'maio-1.1.1', ext: 'aar')
+			implementation(name: 'maio-1.1.6', ext: 'aar')
 			 
 			// UnityAds
-			implementation(name: 'unity-ads-2.2.1', ext: ‘aar’)
+			implementation(name: 'unity-ads-2.3.0', ext: ‘aar’)
 			 
 			// Nend
-			implementation(name:'nend-sdk-4.0.4', ext:'aar')
-			implementation 'com.android.support:recyclerview-v7:26.1.0'
+			implementation(name:'nend-sdk-5.0.2', ext:'aar')
 			implementation 'com.android.support:cardview-v7:26.1.0'
 				
-		    // Vungle Optional Google Play Services
-		    implementation 'com.google.android.gms:play-services-location:15.0.1'
+			// Vungle Optional Google Play Services
+			implementation 'com.google.android.gms:play-services-location:15.0.1'
 		}
   	  ```
 	    
@@ -246,10 +243,27 @@ allprojects {
 
 ## マニフェストファイルの記述
 マニフェストファイル AndroidManifest.xml に必要情報を記述します。
-
-1. SDKが使用するアクティビティの情報を記述します。
-    - マニフェストファイルの`<application>`に記述します。
 		
+1. AppLovinのキー入力
+    - AppLovinを使用する場合、`YOUR_APPLOVIN_SDK_KEY_HERE`に指定されているキーを入力して下さい。
+
+		```
+		<application>
+			<meta-data
+			        android:name="applovin.sdk.key"
+			        android:value="YOUR_APPLOVIN_SDK_KEY_HERE" />
+		</application>
+		```
+	
+    - `Applovin key`は営業担当者に確認してください。
+
+3. `Mavenでライブラリを導入する`の手順を実行した場合、この手順は実行する必要はありません。
+	
+	
+	<details><summary>手動導入手順はこちら</summary>
+	
+    - マニフェストファイルの`<application>`にSDKが使用するアクティビティの情報を記述します。
+			    
 		```
 		<!-- AppLovin -->
 		<activity android:name="com.applovin.adview.AppLovinInterstitialActivity" android:configChanges="orientation|screenSize"/>
@@ -292,27 +306,7 @@ allprojects {
 			
 		<!-- Amoad -->
 		<activity android:name="com.amoad.AMoAdInterstitialVideoActivity" />
-		```
 		
-
-2. AppLovinのキー入力
-    - AppLovinを使用する場合、`YOUR_APPLOVIN_SDK_KEY_HERE`に指定されているキーを入力して下さい。
-
-		```
-		<meta-data
-		        android:name="applovin.sdk.key"
-		        android:value="YOUR_APPLOVIN_SDK_KEY_HERE" />
-			
-		```
-	
-3. `Mavenでライブラリを導入する`の手順を実行した場合、この手順は実行する必要はありません。
-	
-	
-	<details><summary>手動導入手順はこちら</summary>
-	
-    - マニフェストファイルの`<application>`にSDKが使用するアクティビティの情報を記述します。
-			    
-		```
 		<!--Vungle Activities-->
 		<activity
 		 android:name="com.vungle.warren.ui.VungleActivity"

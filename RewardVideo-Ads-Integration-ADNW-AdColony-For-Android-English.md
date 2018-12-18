@@ -12,7 +12,7 @@ Implementation procedure:
 2. Manually install the library
 3. Writing the manifest file
 
-## Introducing libraries in Maven
+## Introducing libraries in Maven(Recommend)
 1. Add the following to `allprojects>repositories` in `Project>build.gradle`.
 
  ```
@@ -36,7 +36,7 @@ Implementation procedure:
  ```
     dependencies {	
     	// Geniee
-        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AdColony:2.3.1'
+        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AdColony:3.0.0'
     }
  ```
     
@@ -74,8 +74,8 @@ Implementation procedure:
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 		 // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AdColony:2.3.1'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-AdColony:3.0.0'
     }
  ```
 
@@ -100,9 +100,9 @@ Please check with your sales representative for `Reward Video - Adnws - Android 
 2. Add GNSRewardAdapter to the project.
   - If the `libs` folder does not exist, create it as necessary.
   - Copy the following files under the `GNSRewardAdapter` folder to the `libs` folder. <br>
-	    - GNSRewardAdapter-AdColony-2.3.1.jar
+	    - GNSRewardAdapter-AdColony-3.0.0.jar
   - Copy the following files under the `RewardVideo-Adnws-Android-SDK` folder to the `libs` folder. <br>
-	    - adcolony-3.3.3.jar
+	    - adcolony-3.3.5.jar
   - Copy the following folder under the `RewardVideo-Adnws-Android-SDK>AdColony` folder to the `libs` folder. <br>
 	    - arm64-v8a<br>
 	    - armeabi<br>
@@ -133,10 +133,14 @@ Please check with your sales representative for `Reward Video - Adnws - Android 
 ## Description of manifest file
 Write the necessary information in the manifest file AndroidManifest.xml.
 
-1. Describe the activity information used by the SDK.
-    - Write it in `<application>` of the manifest file.
-    
-	    ```
+1. If you followed the procedure `Installing libraries with Maven`, you do not need to perform this step.
+	
+	
+	<details><summary>Manual introduction procedure here</summary>
+	
+    - Describe the activity information used by the SDK in `<application>` in the manifest file.
+	    
+		```
 	    <!-- AdColony -->
 	    <activity android:name="com.adcolony.sdk.AdColonyInterstitialActivity"
 	        android:configChanges="keyboardHidden|orientation|screenSize"
@@ -145,4 +149,4 @@ Write the necessary information in the manifest file AndroidManifest.xml.
 	        android:configChanges="keyboardHidden|orientation|screenSize"
 	        android:hardwareAccelerated="true"/>
 		```
-	
+	</details>

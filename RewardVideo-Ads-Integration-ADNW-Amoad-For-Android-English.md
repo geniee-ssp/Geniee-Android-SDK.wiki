@@ -12,7 +12,7 @@ Implementation procedure:
 2. Manually install the library
 3. Writing the manifest file
 
-## Introducing libraries in Maven
+## Introducing libraries in Maven(Recommend)
 1. Download Geniee Adapter SDK
 
 	- Download Geniee Android SDK from the following URL.
@@ -20,7 +20,7 @@ Implementation procedure:
 	- For the necessary `RewardVideo-Adnws-Android-SDK` please contact your sales representative.
 	- If the `libs` folder does not exist, create it as necessary.
 	- Copy the following file of `RewardVideo-Adnws-Android-SDK` to the `libs` folder.
-	    - AMoAd-5.2.1.jar
+	    - AMoAd-playable-1.0.0.jar
 
 1. Add the following to `allprojects>repositories` in `Project>build.gradle`.
 
@@ -41,10 +41,10 @@ Implementation procedure:
  ```
     dependencies {
     	implementation fileTree(include: ['*.jar'], dir: 'libs')
-    	implementation 'com.android.support.constraint:constraint-layout:1.1.1'
+    	implementation 'com.android.support.constraint:constraint-layout:1.1.3'
 	    
     	// Geniee
-    	implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Amoad:2.3.1'
+    	implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Amoad:3.0.0'
     }
     
  ```
@@ -75,11 +75,11 @@ Implementation procedure:
 	    implementation fileTree(include: ['*.jar'], dir: 'libs')
 	    // Google SDK
 	    implementation 'com.android.support:appcompat-v7:26.1.0'
-	    implementation 'com.android.support.constraint:constraint-layout:1.1.1'	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
+	    implementation 'com.android.support.constraint:constraint-layout:1.1.3'	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 	    // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Amoad:2.3.1'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Amoad:3.0.0'
     }
  ```
 
@@ -105,16 +105,16 @@ Please check with your sales representative for `Reward Video - Adnws - Android 
 2. Add GNSRewardAdapter to the project.
   - If the `libs` folder does not exist, create it as necessary.
   - Copy the following files under the `GNSRewardAdapter` folder to the `libs` folder. <br>
-	    - GNSRewardAdapter-Amoad-2.3.1.jar
+	    - GNSRewardAdapter-Amoad-3.0.0.jar
   - Copy the following files under the `RewardVideo-Adnws-Android-SDK` folder to the `libs` folder. <br>
-	    - AMoAd-5.2.1.jar
+	    - AMoAd-playable-1.0.0.jar
   - Add it to `android` and `dependencies` of `Module/build.gradle`.
 		
   	  ```
 		dependencies {
 			implementation fileTree(include: ['*.jar'], dir: 'libs')
 			implementation 'com.android.support:appcompat-v7:27.1.1'
-			implementation 'com.android.support.constraint:constraint-layout:1.1.2'
+			implementation 'com.android.support.constraint:constraint-layout:1.1.3'
 		}
   	  ```
 
@@ -124,11 +124,17 @@ Please check with your sales representative for `Reward Video - Adnws - Android 
 ## Description of manifest file
 Write the necessary information in the manifest file AndroidManifest.xml.
 
-1. Describe the activity information used by the SDK.
-    - Write it in `<application>` of the manifest file.
-    
+3. If you followed the procedure `Installing libraries with Maven`, you do not need to perform this step.
+	
+	
+	<details><summary>Manual introduction procedure here</summary>
+	
+    - Describe the activity information used by the SDK in `<application>` in the manifest file.
+	    
 	    ```
 	    <!-- Amoad -->
 	    <activity android:name="com.amoad.AMoAdInterstitialVideoActivity" />
 	    ```
     
+	</details>
+

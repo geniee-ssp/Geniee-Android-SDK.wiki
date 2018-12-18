@@ -66,7 +66,7 @@ play-services-ads:17.0.0を導入する場合、`AndroidManifest.xml`にadmobか
 
 </details>
 
-## Mavenでライブラリを導入する
+## Mavenでライブラリを導入する(推奨)
 1. `Project>build.gradle`の`allprojects>repositories`に以下を追加します。
 
  ```
@@ -83,7 +83,7 @@ allprojects {
 
  ```
     dependencies {
-        implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.3.0'
+        implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0'
     }
     
  ```
@@ -113,7 +113,7 @@ allprojects {
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 	    
 	    //Geniee SDK
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.3.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0'
 	}
  ```
  
@@ -138,7 +138,7 @@ allprojects {
   - libs フォルダに GenieeAdsSDK / jar ファイルをコピーします。
     - `GNAdSDK-<version_number>.jar`
   - `app/build.gradle`の'dependencies'に追加します。
-    - `implementation files('libs/GNAdSDK-3.3.0.jar')`
+    - `implementation files('libs/GNAdSDK-4.0.0.jar')`
   - 'Project Structure'の'Dependencies'に追加されていることを確認します。
 
 ![image](images/add-sdk.png)
@@ -147,7 +147,7 @@ allprojects {
     dependencies {
         implementation fileTree(include: ['*.jar'], dir: 'libs')
         implementation 'com.android.support:appcompat-v7:26.1.0'
-        implementation 'com.android.support.constraint:constraint-layout:1.1.1'
+        implementation 'com.android.support.constraint:constraint-layout:1.1.3'
         implementation 'com.google.android.gms:play-services-ads:15.0.1'
     }
 ```
@@ -158,7 +158,28 @@ allprojects {
 ## マニフェストファイルの記述
 マニフェストファイル AndroidManifest.xml に必要情報を記述します。
 
-1. SDKが使用するアクティビティの情報を記述します。
+#### `Mavenでライブラリを導入する`,`手動でライブラリを導入する`共通のマニフェストファイルの記述
+1. SDKが使用する Google Play Services SDK 情報を記述します。マニフェストファイルの`<application>`に記述します。
+    
+	```
+	<meta-data android:name="com.google.android.gms.version"
+	android:value="@integer/google_play_services_version"/>
+	```
+
+2. RewardVideo以外の場合、SDKが使用する位置情報取得パーミッションを記述します。（オプション）
+    - 「ACCESS_COARSE_LOCATION」、「ACCESS_FINE_LOCATION」どちらか一方の記述でも問題ありません。
+    - 位置情報利用しない場合については記述不要です。
+    
+    ```java
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+	```
+<br>
+
+#### `手動でライブラリを導入する`を実施した場合のマニフェストファイルの記述
+`GNAdSDK4.0.0`以降で`Mavenでライブラリを導入する`の手順を実行した場合、以下の手順は実行する必要はありません。
+
+3. SDKが使用するアクティビティの情報を記述します。
     
     - マニフェストファイルの`<application>`に記述します。<br>
     	- Bannerの場合
@@ -192,25 +213,12 @@ allprojects {
     	- 動画リワードの場合<br>
 		[[動画リワード広告|RewardVideo-Ads-Integration-For-Android]]で記載。
     	
-2. SDKが使用する Google Play Services SDK 情報を記述します。マニフェストファイルの`<application>`に記述します。
-    
-	```
-	<meta-data android:name="com.google.android.gms.version"
-	android:value="@integer/google_play_services_version"/>
-	```
+    	
+4. 以下のパーミッションを記述します。
 
-3. 以下のパーミッションを記述します。
-
-	```
+ 	```
 	<uses-permission android:name="android.permission.INTERNET"/>
 	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 	<uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
 	```
 
-4. RewardVideo以外の場合、SDKが使用する位置情報取得パーミッションを記述します。（オプション）
-    - 「ACCESS_COARSE_LOCATION」、「ACCESS_FINE_LOCATION」どちらか一方の記述でも問題ありません。
-    - 位置情報利用しない場合については記述不要です。
-    ```java
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
-	```

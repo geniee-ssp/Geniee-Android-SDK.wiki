@@ -13,7 +13,7 @@ Implementation procedure:
 2. Manually install the library
 3. Writing the manifest file
 
-## Introducing libraries in Maven
+## Introducing libraries in Maven(Recommend)
 1. Download Geniee Adapter SDK
 
 	- Download Geniee Android SDK from the following URL.
@@ -21,7 +21,7 @@ Implementation procedure:
 	- For the necessary `RewardVideo-Adnws-Android-SDK` please contact your sales representative.
 	- If the `libs` folder does not exist, create it as necessary.
 	- Copy the following file of `RewardVideo-Adnws-Android-SDK` to the `libs` folder.
-	    - AMoAd-5.2.1.jar
+	    - AMoAd-playable-1.0.0.jar
 	    - MediaSDK\_ver\_2\_4\_0.jar
 
 1. Add the following to `allprojects>repositories` in `Project>build.gradle`.
@@ -60,13 +60,12 @@ Implementation procedure:
 	```
 	dependencies {	
 	    implementation fileTree(include: ['*.jar'], dir: 'libs')
-	    implementation 'com.android.support.constraint:constraint-layout:1.1.1'
+	    implementation 'com.android.support.constraint:constraint-layout:1.1.3'
 	    
 	    // Geniee
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.3.1'
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:3.0.0'
 	    
 	    // Nend
-	    implementation 'com.android.support:recyclerview-v7:26.1.0'
 	    implementation 'com.android.support:cardview-v7:26.1.0'
 		
 	    // Vungle Optional Google Play Services
@@ -122,11 +121,10 @@ Implementation procedure:
 		   
 	    
 	    // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.3.1'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:3.0.0'
 	    
 	    // Nend
-	    implementation 'com.android.support:recyclerview-v7:26.1.0'
 	    implementation 'com.android.support:cardview-v7:26.1.0'
 		
 	    // Vungle Optional Google Play Services
@@ -147,7 +145,7 @@ Download Geniee Android SDK from the following URL.
 
 - **[Geniee-Android-SDK](https://github.com/geniee-ssp/Geniee-Android-SDK/releases)**
 
-Please check with your sales representative for `Reward Video - Adnws - Android - SDK` required for` manually installing libraries `.
+Please check with your sales representative for `RewardVideo-Adnws-Android-SDK` required for` manually installing libraries `.
 
 ### Placing the Local Library
 
@@ -157,34 +155,34 @@ Please check with your sales representative for `Reward Video - Adnws - Android 
   - If the `libs` folder does not exist, create it as necessary.
   - Copy the following files under the `GNSRewardAdapter` folder to the `libs` folder. <br>
   
-	    - GNSRewardAdapter-AdColony-2.3.1.jar
-	    - GNSRewardAdapter-Amoad-2.3.1.jar
-	    - GNSRewardAdapter-AppLovin-2.3.1.jar
-	    - GNSRewardAdapter-CAReward-2.3.1.jar
-	    - GNSRewardAdapter-Maio-2.3.1.jar
-	    - GNSRewardAdapter-Nend-2.3.1.jar
-	    - GNSRewardAdapter-Tapjoy-2.3.1.jar
-	    - GNSRewardAdapter-UnityAds-2.3.1.jar
-	    - GNSRewardAdapter-Vungle-2.3.1.jar
+	    - GNSRewardAdapter-AdColony-3.0.0.jar
+	    - GNSRewardAdapter-Amoad-3.0.0.jar
+	    - GNSRewardAdapter-AppLovin-3.0.0.jar
+	    - GNSRewardAdapter-CAReward-3.0.0.jar
+	    - GNSRewardAdapter-Maio-3.0.0.jar
+	    - GNSRewardAdapter-Nend-3.0.0.jar
+	    - GNSRewardAdapter-Tapjoy-3.0.0.jar
+	    - GNSRewardAdapter-UnityAds-3.0.0.jar
+	    - GNSRewardAdapter-Vungle-3.0.0.jar
   - Copy the following files under the `RewardVideo-Adnws-Android-SDK` folder to the `libs` folder. <br>
   
-	    - AMoAd-5.2.1.jar
+	    - AMoAd-playable-1.0.0.jar
 	    - MediaSDK\_ver\_2\_4\_0.jar
 	    - VNG-moat-mobile-app-kit-2.2.0.jar
-	    - adcolony-3.3.3.jar
-	    - applovin-sdk-8.0.1.jar
+	    - adcolony-3.3.5.jar
+	    - applovin-sdk-8.1.0.jar
 	    - cat-1.0.5.jar
 	    - converter-gson-2.2.0.jar
 	    - fetch-1.1.5.jar
 	    - gson-2.7.jar
 	    - logging-interceptor-3.7.0.jar
-	    - maio-1.1.1.aar
-	    - nend-sdk-4.0.4.aar
+	    - maio-1.1.6.aar
+	    - nend-sdk-5.0.2.aar
 	    - okhttp-3.7.0.jar
 	    - okio-1.12.0.jar
 	    - retrofit-2.2.0.jar
-	    - tapjoyconnectlibrary-11.12.2.jar
-	    - unity-ads-2.2.1.aar
+	    - tapjoyconnectlibrary-12.0.0.jar
+	    - unity-ads-2.3.0.aar
 	    - vungle-android-sdk-6.3.17.jar
 
 	    
@@ -224,17 +222,16 @@ Please check with your sales representative for `Reward Video - Adnws - Android 
 		dependencies {
 			implementation fileTree(include: ['*.jar'], dir: 'libs')
 			implementation 'com.android.support:appcompat-v7:27.1.1'
-			implementation 'com.android.support.constraint:constraint-layout:1.1.2'
+			implementation 'com.android.support.constraint:constraint-layout:1.1.3'
 			    
 			// Maio AAR integration
-			implementation(name: 'maio-1.1.1', ext: 'aar')
+			implementation(name: 'maio-1.1.6', ext: 'aar')
 			 
 			// UnityAds
-			implementation(name: 'unity-ads-2.2.1', ext: ‘aar’)
+			implementation(name: 'unity-ads-2.3.0', ext: ‘aar’)
 			 
 			// Nend
-			implementation(name:'nend-sdk-4.0.4', ext:'aar')
-			implementation 'com.android.support:recyclerview-v7:26.1.0'
+			implementation(name:'nend-sdk-5.0.2', ext:'aar')
 			implementation 'com.android.support:cardview-v7:26.1.0'
 				
 			// Vungle Optional Google Play Services
@@ -248,10 +245,28 @@ Please check with your sales representative for `Reward Video - Adnws - Android 
 ## Description of manifest file
 Write the necessary information in the manifest file AndroidManifest.xml.
 
-1. Describe the activity information used by the SDK.
-   
-    - Write it in `<application>` of the manifest file.
+1. Enter the AppLovin key
+
+    - To use AppLovin, enter the key specified in `YOUR_APPLOVIN_SDK_KEY_HERE`.
+
     
+		```
+		<application>
+			<meta-data
+			        android:name="applovin.sdk.key"
+			        android:value="YOUR_APPLOVIN_SDK_KEY_HERE" />
+		</application>
+		```
+		
+    - Please contact Salespeople for `Applovin key`.
+	
+3. If you followed the procedure `Installing libraries with Maven`, you do not need to perform this step.
+	
+	
+	<details><summary>Manual introduction procedure here</summary>
+	
+    - Describe the activity information used by the SDK in `<application>` in the manifest file.
+	    
 		```
 		<!-- AppLovin -->
 		<activity android:name="com.applovin.adview.AppLovinInterstitialActivity" android:configChanges="orientation|screenSize"/>
@@ -294,29 +309,7 @@ Write the necessary information in the manifest file AndroidManifest.xml.
 		
 		<!-- Amoad -->
 		<activity android:name="com.amoad.AMoAdInterstitialVideoActivity" />
-		```
-
-
-2. Enter the AppLovin key
-
-    - To use AppLovin, enter the key specified in `YOUR_APPLOVIN_SDK_KEY_HERE`.
-
-    
-		```
-		<meta-data
-		        android:name="applovin.sdk.key"
-		        android:value="YOUR_APPLOVIN_SDK_KEY_HERE" />
 		
-		```
-	
-3. If you followed the procedure `Installing libraries with Maven`, you do not need to perform this step.
-	
-	
-	<details><summary>Manual introduction procedure here</summary>
-	
-    - Describe the activity information used by the SDK in `<application>` in the manifest file.
-	    
-		```
 		<!--Vungle Activities-->
 		<activity
 		 android:name="com.vungle.warren.ui.VungleActivity"
@@ -345,4 +338,3 @@ Write the necessary information in the manifest file AndroidManifest.xml.
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 	    ```
 	</details>
-2.3.1

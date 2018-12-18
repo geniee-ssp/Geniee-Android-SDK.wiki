@@ -27,19 +27,6 @@ Google Play Services SDKの導入手順は以下の通りです。
 	下記スタートガイドより、Geniee SDK(`GNAdSDK`) をアプリに導入する必要があります。  
 	[スタートガイド](Install-Android-SDK)
 	
-- AndroidManifest.xml
-
-	AndroidManifest.xmlに以下のパーミッションを設定して下さい。
-	
-	```
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-	```
-	
 - 各アドネットワーク用SDKとアダプター
 	
 	DFPのメディエーション機能とGeniee SDKを使用して配信する、アドネットワーク毎のSDKの設定とアダプター(`GNSRewardAdapter`)の設定が必要です。<br>
@@ -52,18 +39,18 @@ Google Play Services SDKの導入手順は以下の通りです。
 
 	| アドネットワーク　　　　　　　　　　　　　 | 検証済みバージョン　　　　|
 	|:-----------|------------:|
-	| [maio](RewardVideo-Ads-Integration-ADNW-Maio-For-Android) | 1.1.1 |
-	| [AppLovin](RewardVideo-Ads-Integration-ADNW-Applovin-For-Android) | 8.0.1 | 
-	| [Unity Ads](RewardVideo-Ads-Integration-ADNW-UnityAds-For-Android) | 2.2.1 | 
-	| [AdColony](RewardVideo-Ads-Integration-ADNW-AdColony-For-Android) | 3.3.3 | 
+	| [maio](RewardVideo-Ads-Integration-ADNW-Maio-For-Android) | 1.1.6 |
+	| [AppLovin](RewardVideo-Ads-Integration-ADNW-Applovin-For-Android) | 8.1.0 | 
+	| [Unity Ads](RewardVideo-Ads-Integration-ADNW-UnityAds-For-Android) | 2.3.0 | 
+	| [AdColony](RewardVideo-Ads-Integration-ADNW-AdColony-For-Android) | 3.3.5 | 
 	| [CAReward](RewardVideo-Ads-Integration-ADNW-CAReward-For-Android) | 2.4.0 | 
-	| [Tapjoy](RewardVideo-Ads-Integration-ADNW-Tapjoy-For-Android) | 11.12.2 | 
+	| [Tapjoy](RewardVideo-Ads-Integration-ADNW-Tapjoy-For-Android) | 12.0.0 | 
 	| [Vungle](RewardVideo-Ads-Integration-ADNW-Vungle-For-Android) | 6.3.17 | 
-	| [Nend](RewardVideo-Ads-Integration-ADNW-Nend-For-Android) | 4.0.4 | 
-	| [AMoAd](https://github.com/geniee-ssp/RewardVideo-Ads-Integration-ADNW-Amoad-For-Android) | 5.2.1 | 
+	| [Nend](RewardVideo-Ads-Integration-ADNW-Nend-For-Android) | 5.0.2 | 
+	| [AMoAd](https://github.com/geniee-ssp/RewardVideo-Ads-Integration-ADNW-Amoad-For-Android) | playable-1.0.0 | 
 	
 ## DFP動画リワードメディエーション用SDKの実装
-### Mavenで実装する場合
+### Mavenで実装する場合(推奨)
 1. `Project>build.gradle`の`allprojects>repositories`に以下を追加します。
 
 	```
@@ -81,7 +68,7 @@ Google Play Services SDKの導入手順は以下の通りです。
 
 	```
     dependencies {
-	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPRewardMediationAdapter:3.3.0.0'
+	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPRewardMediationAdapter:4.0.0.0'
     }
 	```
 
@@ -129,9 +116,9 @@ Google Play Services SDKの導入手順は以下の通りです。
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 	    
 		// Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.3.0' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.3.1'
-	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPRewardMediationAdapter:3.3.0.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:3.0.0'
+	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPRewardMediationAdapter:4.0.0.0'
 	    
 	    // Nend
 	    implementation 'com.android.support:recyclerview-v7:26.1.0'
@@ -160,7 +147,7 @@ Google Play Services SDKの導入手順は以下の通りです。
 2. プロジェクトにGNSRewardAdapterを追加します。
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに`GNAdDFPRewardMediationAdapter`フォルダ配下の以下ファイルをコピーします。<br>
-	    - GNAdDFPRewardMediationAdapter-3.3.0.0.jar
+	    - GNAdDFPRewardMediationAdapter-4.0.0.0.jar
 
   - `Module/build.gradle`の`dependencies`に追加します。
 

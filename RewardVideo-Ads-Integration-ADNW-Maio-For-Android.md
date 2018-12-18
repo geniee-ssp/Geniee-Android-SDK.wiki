@@ -11,7 +11,7 @@
 2. 手動でライブラリを導入する
 3. マニフェストファイルの記述
 
-## Mavenでライブラリを導入する
+## Mavenでライブラリを導入する(推奨)
 1. `Project>build.gradle`の`allprojects>repositories`に以下を追加します。
 
  ```
@@ -33,7 +33,7 @@
  ```
     dependencies {	
     	 // Geniee
-        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Maio:2.3.1'
+        implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Maio:3.0.0'
     }
     
  ```
@@ -67,12 +67,12 @@
 	dependencies {	
 		 // Google SDK
 	    implementation 'com.android.support:appcompat-v7:26.1.0'
-	    implementation 'com.android.support.constraint:constraint-layout:1.1.0-alpha7'
+	    implementation 'com.android.support.constraint:constraint-layout:1.1.3'
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 		 // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Maio:2.3.1'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Maio:3.0.0'
     }
  ```
 
@@ -97,8 +97,8 @@
 2. プロジェクトにGNSRewardAdapterを追加します。
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに GNSRewardAdapterの以下ファイルをコピーします。<br>
-	    - GNSRewardAdapter-Maio-2.3.1.jar
-  - `libs` フォルダに GNSRewardAdapterの以下ファイルをコピーします。<br>	    - maio-1.1.1.aar
+	    - GNSRewardAdapter-Maio-3.0.0.jar
+  - `libs` フォルダに GNSRewardAdapterの以下ファイルをコピーします。<br>	    - maio-1.1.6.aar
   - `Project/build.gradle`の`allprojects> repositories`に追加します。
 
   
@@ -118,7 +118,7 @@
 			implementation fileTree(include: ['*.jar'], dir: 'libs')
 	    	
 			// Maio AAR integration
-			implementation(name: 'maio-1.1.1', ext: 'aar')
+			implementation(name: 'maio-1.1.6', ext: 'aar')
 		}
   	  ```
 

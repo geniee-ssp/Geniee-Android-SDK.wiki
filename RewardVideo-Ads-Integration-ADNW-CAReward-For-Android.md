@@ -12,7 +12,7 @@
 2. 手動でライブラリを導入する
 3. マニフェストファイルの記述
 
-## Mavenでライブラリを導入する
+## Mavenでライブラリを導入する(推奨)
 1. Geniee Adapter SDK のダウンロード
 
 	- 以下の URL から Geniee Android SDK をダウンロードします。
@@ -41,7 +41,7 @@ allprojects {
 		implementation fileTree(include: ['*.jar'], dir: 'libs')
 		    
 		// Geniee
-		implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-CAReward:2.3.1'
+		implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-CAReward:3.0.0'
     }
     
  ```
@@ -76,8 +76,8 @@ allprojects {
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 	    // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-CAReward:2.3.1'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-CAReward:3.0.0'
     }
  ```
 
@@ -102,7 +102,7 @@ allprojects {
 2. プロジェクトにGNSRewardAdapterを追加します。
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに`GNSRewardAdapter`フォルダ配下の以下ファイルをコピーします。<br>
-	    - GNSRewardAdapter-CAReward-2.3.1.jar
+	    - GNSRewardAdapter-CAReward-3.0.0.jar
   - `libs` フォルダに`RewardVideo-Adnws-Android-SDK`フォルダ配下の以下ファイルをコピーします。<br>
 	    - MediaSDK\_ver\_2\_4\_0.jar
   - `Module/build.gradle`の`android`と`dependencies`に追加します。
@@ -121,13 +121,20 @@ allprojects {
 ## マニフェストファイルの記述
 マニフェストファイル AndroidManifest.xml に必要情報を記述します。
 
-1. SDKが使用するアクティビティの情報を記述します。
-    - マニフェストファイルの`<application>`に記述します。
-    
-	    ```
+1. `Mavenでライブラリを導入する`の手順を実行した場合、この手順は実行する必要はありません。
+	
+	
+	<details><summary>手動導入手順はこちら</summary>
+	
+    - マニフェストファイルの`<application>`にSDKが使用するアクティビティの情報を記述します。
+			    
+		```
 	    <!-- CAReward-->
 	    <activity
 	        android:name="jp.co.mediasdk.mscore.ui.videoAd.MSGVAActivity"
 	        android:configChanges="orientation|keyboardHidden|screenSize"
 	        android:hardwareAccelerated="true" />
 		```
+	
+	
+	</details>

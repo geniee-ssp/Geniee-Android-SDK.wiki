@@ -12,7 +12,7 @@ Implementation procedure:
 2. Manually install the library
 3. Writing the manifest file
 
-## Introducing libraries in Maven
+## Introducing libraries in Maven(Recommend)
 1. Add the following to `allprojects>repositories` in `Project>build.gradle`.
 
 	```
@@ -37,7 +37,7 @@ Implementation procedure:
 	```
 	dependencies {	
 	    // Geniee
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:2.3.1'
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:3.0.0'
 	    
 	    // Vungle Optional Google Play Services
 	    implementation 'com.google.android.gms:play-services-location:15.0.1'
@@ -74,12 +74,12 @@ Implementation procedure:
 	dependencies {	
 	    // Google SDK
 	    implementation 'com.android.support:appcompat-v7:26.1.0'
-	    implementation 'com.android.support.constraint:constraint-layout:1.1.1'
+	    implementation 'com.android.support.constraint:constraint-layout:1.1.3'
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 	    // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:2.3.1'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:3.0.0'
 	    
 	    // Vungle Optional Google Play Services
 	    implementation 'com.google.android.gms:play-services-location:15.0.1'
@@ -108,7 +108,7 @@ Please check with your sales representative for `Reward Video - Adnws - Android 
 2. Add GNSRewardAdapter to the project.
   - If the `libs` folder does not exist, create it as necessary.
   - Copy the following files under the `GNSRewardAdapter` folder to the `libs` folder. <br>
-	    - GNSRewardAdapter-Vungle-2.3.1.jar
+	    - GNSRewardAdapter-Vungle-3.0.0.jar
   - Copy the following files under the `RewardVideo-Adnws-Android-SDK` folder to the `libs` folder. <br>
   	    - VNG-moat-mobile-app-kit-2.2.0.jar<br>
 	    - converter-gson-2.2.0.jar<br>
@@ -118,7 +118,7 @@ Please check with your sales representative for `Reward Video - Adnws - Android 
 	    - okhttp-3.7.0.jar<br>
 	    - okio-1.12.0.jar<br>
 	    - retrofit-2.2.0.jar<br>
-	    - vungle-android-sdk-6.2.5.jar<br>
+	    - vungle-android-sdk-6.3.17.jar<br>
 
   - Add it to `android` and `dependencies` of `Module/build.gradle`.
 

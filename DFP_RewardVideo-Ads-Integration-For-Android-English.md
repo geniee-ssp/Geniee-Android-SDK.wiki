@@ -27,19 +27,6 @@ The Google Play Services SDK installation procedure is as follows.
 	From the start guide below, you need to install Geniee SDK (`GNAdSDK`) in the application.<br>
 [Start Guide](The-Introduction-of-Advertising-SDK-English)
 	
-- AndroidManifest.xml
-
-	Please set the following permissions to AndroidManifest.xml.
-	
-	```
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-	```
-	
 - SDK for each add network and adapters
 	
 	It is necessary to set the SDK for each ad network and the adapter (`GNSRewardAdapter`) to distribute using Mediation function of DFP and Geniee SDK.<br>
@@ -50,20 +37,20 @@ The Google Play Services SDK installation procedure is as follows.
 		
 	Also, in order to use the ad network individually, please select the ad network link from the following and refer to the introduction method.
 
-	| Ad Network　　　　　　　　　　　　　 | Verified version　　　　|
+	| AD Network　　　　　　　　　　　　　 | Verified version　　　　|
 	|:-----------|------------:|
-	| [maio](RewardVideo-Ads-Integration-ADNW-Maio-For-Android-English) | 1.1.1 |
-	| [AppLovin](RewardVideo-Ads-Integration-ADNW-Applovin-For-Android-English) | 8.0.1 | 
-	| [Unity Ads](RewardVideo-Ads-Integration-ADNW-UnityAds-For-Android-English) | 2.2.1 | 
-	| [AdColony](RewardVideo-Ads-Integration-ADNW-AdColony-For-Android-English) | 3.3.3 | 
+	| [maio](RewardVideo-Ads-Integration-ADNW-Maio-For-Android-English) | 1.1.6 |
+	| [AppLovin](RewardVideo-Ads-Integration-ADNW-Applovin-For-Android-English) | 8.1.0 | 
+	| [Unity Ads](RewardVideo-Ads-Integration-ADNW-UnityAds-For-Android-English) | 2.3.0 | 
+	| [AdColony](RewardVideo-Ads-Integration-ADNW-AdColony-For-Android-English) | 3.3.5 | 
 	| [CAReward](RewardVideo-Ads-Integration-ADNW-CAReward-For-Android-English) | 2.4.0 | 
-	| [Tapjoy](RewardVideo-Ads-Integration-ADNW-Tapjoy-For-Android-English) | 11.12.2 | 
+	| [Tapjoy](RewardVideo-Ads-Integration-ADNW-Tapjoy-For-Android-English) | 12.0.0 | 
 	| [Vungle](RewardVideo-Ads-Integration-ADNW-Vungle-For-Android-English) | 6.3.17 | 
-	| [Nend](RewardVideo-Ads-Integration-ADNW-Nend-For-Android-English) | 4.0.4 | 
-	| [AMoAd](https://github.com/geniee-ssp/RewardVideo-Ads-Integration-ADNW-Amoad-For-Android-English) | 5.2.1 | 
+	| [Nend](RewardVideo-Ads-Integration-ADNW-Nend-For-Android-English) | 5.0.2 | 
+	| [AMoAd](https://github.com/geniee-ssp/RewardVideo-Ads-Integration-ADNW-Amoad-For-Android-English) | playable-1.0.0 | 
 	
 ## Implementation of SDK for DFP Movie Reward Mediation
-### When implementing with Maven
+### When implementing with Maven(Recommend)
 1.  Add the following to `allprojects> repositories` in` Project> build.gradle`.
 
 	```
@@ -81,7 +68,7 @@ The Google Play Services SDK installation procedure is as follows.
 
 	```
     dependencies {
-	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPRewardMediationAdapter:3.3.0.0'
+	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPRewardMediationAdapter:4.0.0.0'
     }
 	```
 
@@ -129,9 +116,9 @@ The Google Play Services SDK installation procedure is as follows.
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 	    
 		// Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.3.0' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:2.3.1'
-	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPRewardMediationAdapter:3.3.0.0'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter:3.0.0'
+	    implementation 'jp.co.geniee.gnaddfprewardmediationadapter:GNAdDFPRewardMediationAdapter:4.0.0.0'
 	    
 	    // Nend
 	    implementation 'com.android.support:recyclerview-v7:26.1.0'
@@ -161,7 +148,7 @@ Download Geniee Android SDK from the following URL.
 2. Add GNSRewardAdapter to the project.
   - If the `libs` folder does not exist, create it as necessary.
   - Copy the following files under the `GNAdDFPRewardMediationAdapter` folder to the` libs` folder. <br>
-	    - GNAdDFPRewardMediationAdapter-3.3.0.0.jar
+	    - GNAdDFPRewardMediationAdapter-4.0.0.0.jar
 
   - Add to `dependencies` of` Module / build.gradle`.
 

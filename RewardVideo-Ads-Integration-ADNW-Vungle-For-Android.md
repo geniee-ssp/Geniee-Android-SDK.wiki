@@ -12,7 +12,7 @@
 2. 手動でライブラリを導入する
 3. マニフェストファイルの記述
 
-## Mavenでライブラリを導入する
+## Mavenでライブラリを導入する(推奨)
 1. `Project>build.gradle`の`allprojects>repositories`に以下を追加します。
 
 	```
@@ -37,7 +37,7 @@
 	```
 	dependencies {	
 	    // Geniee
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:2.3.1'
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:3.0.0'
 	    
 	    // Vungle Optional Google Play Services
 	    implementation 'com.google.android.gms:play-services-location:15.0.1'
@@ -77,8 +77,8 @@
 	    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 		   
 	    // Geniee
-	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:3.2.1' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:2.3.1'
+	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:4.0.0' // GenieeSDK
+	    implementation 'jp.co.geniee.gnsrewardadapter:GNSRewardAdapter-Vungle:3.0.0'
 	    
 	    // Vungle Optional Google Play Services
 	    implementation 'com.google.android.gms:play-services-location:15.0.1'
@@ -106,7 +106,7 @@
 2. プロジェクトにGNSRewardAdapterを追加します。
   - `libs` フォルダーが存在しない場合、必要に応じて作成します。
   - `libs` フォルダに`GNSRewardAdapter`フォルダ配下の以下ファイルをコピーします。<br>
-	    - GNSRewardAdapter-Vungle-2.3.1.jar
+	    - GNSRewardAdapter-Vungle-3.0.0.jar
   - `libs` フォルダに`RewardVideo-Adnws-Android-SDK`フォルダ配下の以下ファイルをコピーします。<br>
 	    - VNG-moat-mobile-app-kit-2.2.0.jar<br>
 	    - converter-gson-2.2.0.jar<br>
