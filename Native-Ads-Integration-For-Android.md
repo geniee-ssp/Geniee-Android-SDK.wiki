@@ -168,6 +168,10 @@ thisパラメータは、アプリのContextを設定します。
     app_rating | double | アプリの評価
     app_storeURL | String | アプリのストアのURL
     app_targetAge | String | アプリの対象年齢
+    optout_text | String | optoutのテキスト
+    optout_image_url | String | optoutの画像URL
+    optout_url | String | optoutのURL
+    vast_xml | String | 動画用VastXML
 
 - ListActivity の実装例：
 管理画面に下記ネイティブ広告の情報を設定した場合
