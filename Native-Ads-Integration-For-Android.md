@@ -7,11 +7,11 @@
 Geniee SDK をプロジェクトにインストールする必要があります。  
 [スタートガイド](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
 
-## クラスとインタフェース
+## クラスとイベントリスナー
 Android ネイティブ広告配信には、下記クラスを使用します。
 - GNNativeAdRequest 非同期でネイティブ広告を取得するためのクラス
 - GNNativeAd ネイティブ広告の情報を提供するためのクラス
-- GNNativeAdRequestListener ネイティブ広告のロード結果を受け取るためのインタフェース
+- GNNativeAdRequestListener ネイティブ広告のロード結果を受け取るためのイベントリスナー
 
 ## SDK初期化
 アプリのグローバルでSDK初期化します。
@@ -44,18 +44,13 @@ Android ネイティブ広告配信には、下記クラスを使用します。
     import jp.co.geniee.gnadsdk.common.GNAdLogger;
     ```
 
-2. `GNNativeAdRequestListener`インタフェースを実装します。
-    ```java
-    public class NativeAdSampleActivity extends ListActivity implements GNNativeAdRequestListener {
-    }
-    ```
 
-3. `GNNativeAdRequest`の変数を宣言します。
+2. `GNNativeAdRequest`の変数を宣言します。
     ```java
     GNNativeAdRequest nativeAdRequest;
     ```
 
-4. `GNNativeAdRequest` のインスタンスを初期化します。
+3. `GNNativeAdRequest` のインスタンスを初期化します。
   - 初期化 API  
     ```
     public GNNativeAdRequest(Context context, String zoneids)
@@ -72,11 +67,31 @@ Android ネイティブ広告配信には、下記クラスを使用します。
 thisパラメータは、アプリのContextを設定します。  
 `YOUR_SSP_APP_ID` は、Geniee内での枠の管理IDを設定します。
 
-5. `GNNativeAdRequestListener`インタフェースの実装クラスを設定します。  
-ネイティブ広告ロードイベントのは、インタフェースの実装クラス経由で通知されます。  
-`GNNativeAdRequestListener`インタフェースの実装した変数を設定します。
+4. `GNNativeAdRequestListener`のコールバック関数を実装し、
+ネイティブ広告ロードイベントの結果を受け取ります。
+
     ```java
-    nativeAdRequest.setAdListener(this);
+    GNNativeAdRequestListener nativeListener = new GNNativeAdRequestListener() {
+        @Override
+        public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
+        }
+        @Override
+        public void onNativeAdsFailedToLoad(GNSException e) {
+        }
+        @Override
+        public boolean onShouldStartInternalBrowserWithClick(String landingURL) {
+            return false;
+        }
+    };
+    ```
+受信したネイティブ広告`GNNativeAd`は、配列の`nativeAds`引数で渡されます。  
+複数ネイティブ広告の振り分け処理には、`GNNativeAd`の`zoneID`情報で行います。  
+配列`nativeAds`の要素数：
+    - 1個　`GNNativeAdRequest` 初期化時、APP_IDを１つ指定した場合
+
+5. `GNNativeAdRequestListener`イベントリスナーをnativeAdRequestにセットします。
+    ```java
+    nativeAdRequest.setAdListener(nativeListener);
     ```
 
 6. ネイティブ広告をロードします。
@@ -90,19 +105,6 @@ thisパラメータは、アプリのContextを設定します。
    ```
 thisパラメータは、アプリのContextを設定します。
 
-7. `GNNativeAdRequestListener`インタフェースの実装  
-`GNNativeAdRequestListener`のコールバック関数を実装し、  
-ネイティブ広告のロードイベントの結果を受け取ります。
-    ```java
-    public abstract void onNativeAdsLoaded(GNNativeAd[] nativeAds);
-    public abstract void onNativeAdsFailedToLoad();
-    public abstract boolean onShouldStartInternalBrowserWithClick(String landingURL);
-    ```
-受信したネイティブ広告`GNNativeAd`は、配列の`nativeAds`引数で渡されます。  
-複数ネイティブ広告の振り分け処理には、`GNNativeAd`の`zoneID`情報で行います。  
-配列`nativeAds`の要素数：
-    - 1個　`GNNativeAdRequest` 初期化時、APP_IDを１つ指定した場合
-
 - ListActivity の実装例：
     ```java
     import jp.co.geniee.sdk.ads.nativead.GNNativeAd;
@@ -110,36 +112,41 @@ thisパラメータは、アプリのContextを設定します。
     import jp.co.geniee.sdk.ads.nativead.GNNativeAdRequestListener;
     import jp.co.geniee.gnadsdk.common.GNAdLogger;
 
-    public class NativeAdSampleActivity extends ListActivity implements GNNativeAdRequestListener {
-    GNNativeAdRequest nativeAdRequest;
+    public class NativeAdSampleActivity extends ListActivity {
+        private GNNativeAdRequest nativeAdRequest;
 
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        nativeAdRequest = new GNNativeAdRequest(this, "YOUR_SSP_APP_ID");
-        nativeAdRequest.setAdListener(this);
-        //nativeAdRequest.setGeoLocationEnable(true);
-        nativeAdRequest.loadAds(this);
-    }
+        private GNNativeAdRequestListener nativeListener = new GNNativeAdRequestListener() {
+            @Override
+            public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
+                for (final GNNativeAd ad : nativeAds) {
+                    queueAds.enqueue(ad);
+                }
+            }
 
-    @Override
-    public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
-        for(int i=0; i<nativeAds.length; i++) {
-            queueAds.enqueue(nativeAds[i]);
+            @Override
+            public void onNativeAdsFailedToLoad(GNSException e) {
+                Log.w(TAG, "onNativeAdsFailedToLoad Err " + e.getCode() + ":" + e.getMessage());
+            }
+
+            @Override
+            public boolean onShouldStartInternalBrowserWithClick(String landingURL) {
+                Log.i(TAG, "onShouldStartInternalBrowserWithClick : " + landingURL);
+                return false;
+            }
+        };
+        @Override
+        public void onCreate(Bundle savedInstanceState) {
+            nativeAdRequest = new GNNativeAdRequest(this, "YOUR_SSP_APP_ID");
+            nativeAdRequest.setAdListener(nativeListener);
+            //nativeAdRequest.setGeoLocationEnable(true);
+            if (zoneId.split(",").length > 1) {
+                nativeAdRequest.multiLoadAds(this);
+            } else {
+                nativeAdRequest.loadAds(this);
+            }
         }
     }
-
-    @Override
-    public void onNativeAdsFailedToLoad() {
-        Log.w("NativeAdSampleActivity","onNativeAdsFailedToLoad");
-    }
-
-    @Override
-    public boolean onShouldStartInternalBrowserWithClick(String landingURL) {
-        Log.i("NativeAdSampleActivity","onShouldStartInternalBrowserWithClick : " + landingURL);
-        return false;
-    }
     ```
-
 
 ## ネイティブ広告のレンダリング
 
@@ -148,7 +155,7 @@ thisパラメータは、アプリのContextを設定します。
 - 情報データ（ String 型）の値が未設定の場合、`""`となります。
 - 情報データ（int、double型）の値が未設定の場合、`0`となります。
 
-    |  情報の名前       |   型   |  情報の内容               |
+    |  プロパティ名       |   型   |  内容               |
     |-----------------|-------|--------------------------|
     zoneID | String | Geniee内での枠の管理ID
     advertiser | String | 広告主の名前
@@ -168,6 +175,10 @@ thisパラメータは、アプリのContextを設定します。
     app_rating | double | アプリの評価
     app_storeURL | String | アプリのストアのURL
     app_targetAge | String | アプリの対象年齢
+    optout_text | String | オプトアウト情報
+    optout_image_url | String | オプトアウト画像URL
+    optout_url | String | オプトアウトページURL
+    vast_xml | String | 動画用VastXML(詳細は動画ネイティブ項目参照)
 
 - ListActivity の実装例：
 管理画面に下記ネイティブ広告の情報を設定した場合
@@ -198,7 +209,7 @@ thisパラメータは、アプリのContextを設定します。
 広告を表示する際にoptoutを表示して下さい。
 オプトアウト変数はGNNativeAdインスタンスからアクセス可能です。
 
-|  名前       |   型   |  内容               |
+|  プロパティ名       |   型   |  内容               |
 |-----------------|-------|--------------------------|
  optout_text | String | オプトアウト情報
  optout_image_url | String | オプトアウト画像URL
@@ -221,7 +232,7 @@ String optout_url = nativeAd.optout_url;
 
 ## ネイティブ広告のインプレッション報告
 
-- ネイティブ広告がレンダリングされた時、広告のインプレッションを報告します。
+- ネイティブ広告がロードされた時、広告のインプレッションを報告します。
 - インプレッション報告済みのネイティブ広告に対して、再度報告ができません。
 - 新しい広告表示には、ネイティブ広告を再取得する必要があります。
 
@@ -277,3 +288,210 @@ String optout_url = nativeAd.optout_url;
    nativeAdRequest.multiLoadAds(this);
    ```
 thisパラメータは、アプリのContextを設定します。
+
+## 動画ネイティブ広告
+管理画面よりNative Ad設定情報で動画を許可するoptionを追加することで動画ネイティブ広告を取得することがでます。
+
+### クラスとイベントリスナー
+Android 動画ネイティブ広告では、従来のクラスに追加して下記動画プレイヤークラスを使用します。
+- GNSNativeVideoPlayerListener 動画ネイティブプレイヤーのロード結果を受け取るためのイベントリスナー
+- GNSNativeVideoPlayerView 動画ネイティブプレイヤーViewを提供するためのクラス
+
+### 動画ネイティブ用データ取得
+動画ネイティブ広告を表示する際にGNNativeAdインスタンスからvast_xmlを取得して下さい。
+
+| プロパティ       |   型   |  内容               |
+|-----------------|-------|--------------------------|
+ vast_xml | String | 動画用VastXML
+
+|  メソッド       |   戻り型   |  内容               |
+|-----------------|-------|--------------------------|
+ hasVideoContent() | boolean | 動画広告保有判定
+
+   ```java
+   public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
+       for (final GNNativeAd ad : nativeAds) {
+           Log.i(TAG, ad.hasVideoContent());
+           Log.i(TAG, ad.vast_xml);
+       }
+   }
+   ```
+
+### 動画ネイティブ実装方法
+
+1. `GNSNativeVideoPlayerView`とGNSNativeVideoPlayerListenerをインポートします。
+    ```java
+    import jp.co.geniee.sdk.ads.nativead.GNSNativeVideoPlayerListener;
+    import jp.co.geniee.sdk.ads.nativead.GNSNativeVideoPlayerView;
+    ```
+
+2. `GNSNativeVideoPlayerView` のインスタンスの生成とView追加
+
+  - NativeAdからの生成例
+    ```java
+    GNSNativeVideoPlayerView videoView = ((GNNativeAd)ad).getVideoView();
+    containerView.AddView(videoView);
+    ```
+
+  - 新規での生成例
+    ```java
+    GNSNativeVideoPlayerView videoView = new GNSNativeVideoPlayerView(this);
+    containerView.AddView(videoView);
+    ```
+
+  - レイアウトから呼び出す例
+    ```java
+    GNSNativeVideoPlayerView videoPlayerView = findViewById(R.id.videoPlayerView);
+    ```
+    ```xml
+    <jp.co.geniee.sdk.ads.nativead.GNSNativeVideoPlayerView
+        android:id="@+id/videoPlayerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+    ```
+
+
+3. クリックで画面遷させるためにActivity連携をします。
+    ```java
+    videoView.setActivity(this);
+    ```
+thisパラメータは、アプリのContextを設定します。
+
+4. ライフサイクル連携をします。
+
+    ```java
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (videoView != null) {
+            videoView.resume();
+        }
+    }
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (videoView != null) {
+            videoView.pause();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        // 他画面でvideoViewを使わない場合は以下記述ください
+        if (videoView != null) {
+            videoView.remove();
+        }
+        super.onDestroy();
+    }
+    ```
+
+
+5. `GNSNativeVideoPlayerListener`のコールバック関数を実装し、
+動画ネイティブプレイヤーイベントの結果を受け取ります。
+    ```java
+    GNSNativeVideoPlayerListener nativeVideoPlayerListener = new GNSNativeVideoPlayerListener() {
+        // Sent when an video ad request succeeded.
+        @Override
+        public void onVideoReceiveSetting(GNSNativeVideoPlayerView videoView) {
+            Log.i(TAG, "onVideoReceiveSetting videoView.isReady()=" + videoView.isReady());
+            if (videoView.isReady()) {
+                videoView.show();
+                Log.i(TAG, "onVideoReceiveSetting videoView.show");
+            }
+        }
+        // Sent when an video ad request failed.
+        // (Network Connection Unavailable, Frequency capping, Out of ad stock)
+        @Override
+        public void onVideoFailWithError(GNSNativeVideoPlayerView videoView, GNSException e) {
+            Log.w(TAG, "Err:" + e.getCode() + " " + e.getMessage()));
+        }
+        // When playback of video ad is started
+        @Override
+        public void onVideoStartPlaying(GNSNativeVideoPlayerView videoView) {
+            Log.i(TAG, "Ad started playing.");
+        }
+        // When playback of video ad is completed
+        @Override
+        public void onVideoPlayComplete(GNSNativeVideoPlayerView videoView) {
+            Log.i(TAG, "Ad finished playing.");
+        }
+     };
+    ```
+複数ネイティブ広告の振り分け処理には、ロード完了の第一引数の`GNSNativeVideoPlayerView`情報で行います。
+
+6. `GNSNativeVideoPlayerListener`イベントリスナーをVideoViewにセットします。
+    ```java
+    videoView.setListener(nativeVideoPlayerListener);
+    ```
+
+7. vast_xmlを引数に設定し動画のリクエストをします。
+- NativeAdからの`GNSNativeVideoPlayerView`を生成した場合は既にvastXmlが設定されいてるので以下でリクエストできます。
+    ```java
+    videoView.load();
+    ```
+- 新規で`GNSNativeVideoPlayerView`を生成した場合は、vast_xmlを引数に設定し動画のリクエストをします。
+    ```java
+    videoView.loadXml(ad.vast_xml);
+    ```
+
+8. 動画の準備ができれば動画準備完了判定と動画開始を実行します。
+    ```java
+    @Override
+    public void onVideoReceiveSetting(GNSNativeVideoPlayerView videoView) {
+        // 動画準備完了判定
+        if (videoView.isReady()) {
+            // 動画再生開始
+            videoView.show();
+        }
+    }
+    ```
+
+9. オプションで以下値を取得できます。
+    ```java
+    // videoViewの開放
+    videoView.remove();
+    // mute設定
+    setMuted(true);
+    // mute取得
+    getMuted(); // true or false
+    // 動画ファイルの横幅
+    int width = getMediaFileWidth(); // 1600
+    // 動画ファイルの縦幅
+    int height = getMediaFileHeight(); // 900
+    // 動画ファイルのアスペクト比
+    float aspect = getMediaFileAspect(); // 1.777..
+    ```
+
+### 端末回転時でも引続き動画を再生する方法
+- AndroidManifestのActivityに以下のようにandroid:configChanges="orientation|screenSize"属性を追加します。
+    ```java
+    <activity
+        android:name=".MainActivity"
+        android:configChanges="orientation|screenSize">
+    ```
+- Activityに以下メソッドを追加します。
+    ```java
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        final Handler handler = new Handler();
+        handler.post(new Runnable() {
+            @Override
+            public void run() {
+                if (videoView != null) {
+                    videoView.getLayoutParams().height = (int) (videoView.getWidth() / videoView.getMediaFileAspect());
+                }
+            }
+        });
+    }
+    ```
+### 動画の自動再生停止について
+動画ネイティブについては以下のように動画面積が端末コンテンツ表示面積の割合によって再生停止します。
+スクロールによって割合が変化したタイミングや、別アプリに切り替えたタイミングで再生停止されます。
+- 動画再生条件・・・動画面積が端末コンテンツ表示面積の50%以上のとき
+- 動画停止条件・・・動画面積が端末コンテンツ表示面積の50%未満のとき
+
+### 複数動画について
+- 動画表示についてはメモリ負荷を理由に1画面に1つをメモリ推奨しております。
+- 不要となった動画インスタンスは開放を推奨しております。
+
