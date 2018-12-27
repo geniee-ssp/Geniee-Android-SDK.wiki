@@ -125,7 +125,7 @@
 
 - **[Geniee-Android-SDK](https://github.com/geniee-ssp/Geniee-Android-SDK/releases)**
 
-`手動でライブラリを導入する`で必要な`RewardVideo-Adnws-Android-SDK`については、営業担当者にご確認ください。
+`手動でライブラリを導入する`で必要な` FullscreenInterstitial-Adnws-Android-SDK`については、営業担当者にご確認ください。
 
 ### Localライブラリの配置
 
