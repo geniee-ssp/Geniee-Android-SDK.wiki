@@ -131,7 +131,7 @@ Download Geniee Android SDK from the following URL.
 
 - **[Geniee-Android-SDK](https://github.com/geniee-ssp/Geniee-Android-SDK/releases)**
 
-Please check with your sales representative for `Fullscreen Interstitial - Adnws - Android - SDK` required for` manually installing libraries `.
+Please check with your sales representative for `FullscreenInterstitial-Adnws-Android-SDK` required for` manually installing libraries `.
 
 ### Placing the Local Library
 
