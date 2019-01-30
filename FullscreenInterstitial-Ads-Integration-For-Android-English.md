@@ -28,6 +28,10 @@ For FullscreenInterstitial Advertisement, the following implementation preparati
 	| [AppLovin](FullscreenInterstitial-Ads-Integration-ADNW-Applovin-For-Android-English) | 8.1.0 | 
 	| [Nend](FullscreenInterstitial-Ads-Integration-ADNW-Nend-For-Android-English) | 5.0.2 | 
 	| [Zucks](FullscreenInterstitial-Ads-Integration-ADNW-Zucks-For-Android-English) | 4.6.1 | 
+	| [Tapjoy](FullscreenInterstitial-Ads-Integration-ADNW-Tapjoy-For-Android-English) | 12.0.0 |
+	| [UnityAds](FullscreenInterstitial-Ads-Integration-ADNW-UnityAds-For-Android-English) | 2.3.0 |
+	| [Vungle](FullscreenInterstitial-Ads-Integration-ADNW-Vungle-For-Android-English) | 6.3.17 |
+	| [i-mobile](FullscreenInterstitial-Ads-Integration-ADNW-Imobile-For-Android-English) | 2.0.20 |
 
 ## Classes and Interfaces
 For Android fullscreen ad serving, we use the following classes.
