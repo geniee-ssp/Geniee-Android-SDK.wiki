@@ -450,14 +450,26 @@ To distribute multiple native ads, use the `GNSNativeVideoPlayerView` informatio
     videoView.remove();
     // mute setting
     setMuted(true);
+    // mute button display hidden
+    setVisibilityMuteButton(true);
+    // Progress bar button display hidden
+    setVisibilityProgressbar(true);
     // Acquired mute
     getMuted(); // true or false
+    // mute button display hidden acquisition
+    getVisibilityMuteButton(); // true or false
+    // Progress bar button display Hide display
+    getVisibilityProgressbar(); // true or false
     // Width of the movie file
     int width = getMediaFileWidth(); // 1600
     // height of movie file
     int height = getMediaFileHeight(); // 900
     // Aspect ratio of movie file
     float aspect = getMediaFileAspect(); // 1.777 ..
+    // total seconds of video content
+    float duration = getDuration();
+    // Current position (number of played seconds)
+    float currentPosition = getCurrentPosition();
     ```
 
 ### How to continue to play videos even when the terminal rotates
