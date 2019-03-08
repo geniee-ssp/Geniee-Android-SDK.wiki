@@ -55,7 +55,11 @@ Google Play Services SDKの導入手順は以下の通りです。
 	| [maio](FullscreenInterstitial-Ads-Integration-ADNW-Maio-For-Android) | 1.1.6 |
 	| [AppLovin](FullscreenInterstitial-Ads-Integration-ADNW-Applovin-For-Android) | 8.1.0 | 
 	| [Nend](FullscreenInterstitial-Ads-Integration-ADNW-Nend-For-Android) | 5.0.2 | 
-	| [Zucks](FullscreenInterstitial-Ads-Integration-ADNW-Zucks-For-Android) | 4.6.1 | 
+	| [Zucks](FullscreenInterstitial-Ads-Integration-ADNW-Zucks-For-Android) | 4.6.1 |
+	| [Tapjoy](FullscreenInterstitial-Ads-Integration-ADNW-Tapjoy-For-Android) | 12.0.0 |
+	| [UnityAds](FullscreenInterstitial-Ads-Integration-ADNW-UnityAds-For-Android) | 2.3.0 |
+	| [Vungle](FullscreenInterstitial-Ads-Integration-ADNW-Vungle-For-Android) | 6.3.17 |
+	| [Imobile](FullscreenInterstitial-Ads-Integration-ADNW-Imobile-For-Android) | 2.0.20 |
 	
 ## DFP全画面インタースティシャルメディエーション用SDKの実装
 ### Mavenで実装する場合(推奨)
@@ -104,7 +108,16 @@ Google Play Services SDKの導入手順は以下の通りです。
 			// ZucksSDK
 			maven {
         	            url 'https://github.com/zucks/ZucksAdNetworkSDK-Maven/raw/master/'
-                   }
+
+          }
+          // Tapjoy SDK
+	        maven {
+	            url "https://tapjoy.bintray.com/maven"
+	        }
+	        // VungleSDK
+	        maven { 
+	            url 'https://jitpack.io' 
+	        }
 		}
 	}
 	```
@@ -121,7 +134,7 @@ Google Play Services SDKの導入手順は以下の通りです。
 	    
 		// Geniee
 	    implementation 'jp.co.geniee.gnadsdk:GNAdSDK:5.1.0' // GenieeSDK
-	    implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter:1.0.0'
+	    implementation 'jp.co.geniee.gnsfullscreeninterstitialadapter:GNSFullscreenInterstitialAdapter:2.0.0'
 	    implementation 'jp.co.geniee.gnaddfpfullscreeninterstitialmediationadapter:GNAdDFPFullscreenInterstitialMediationAdapter:5.1.0.0'
 	    
 	    // Nend
@@ -311,5 +324,3 @@ DFPの全画面インタースティシャルがLoad失敗になった場合に�
 - アプリケーション全体で全画面インタースティシャルを使用する場合
 mPublisherInterstitialAd.onDestroy()の実装は除外してください。 
 mPublisherInterstitialAd.onDestroy()を実装すると全画面インタースティシャル内のデータが破棄されます。
-
-
